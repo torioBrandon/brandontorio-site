@@ -18,6 +18,15 @@
 <main>
 <header class="page-head"><div class="eyebrow">Contact</div><h1>Let's make something</h1><p>Want to collab, work together, or just talk shop? Reach out on any of these.</p></header>
 <section class="wrap">
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/xoedwpon" method="POST">
+    <label>Name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Message<textarea name="message" rows="6" required></textarea></label>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+    <button type="submit">Send</button>
+    <p id="form-status" role="status"></p>
+  </form>
+  <h2>Or find me here</h2>
   <ul class="plain-list">
     <li><a class="textlink" href="https://www.linkedin.com/in/toriobrandon/" target="_blank" rel="noopener">LinkedIn</a> &mdash; for work and professional inquiries</li>
     <li><a class="textlink" href="https://www.instagram.com/b_torio/" target="_blank" rel="noopener">Instagram</a> &mdash; @b_torio</li>
@@ -33,5 +42,8 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
+<script>
+const f=document.getElementById('contact-form'),s=document.getElementById('form-status');f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='Sending...';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();s.textContent='Sent. Thanks, I will get back to you.'}else{s.textContent='Something went wrong. Try again or reach out on LinkedIn.'}}catch(err){s.textContent='Something went wrong. Try again or reach out on LinkedIn.'}b.disabled=false});
+</script>
 </body>
 </html>
