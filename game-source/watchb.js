@@ -110,6 +110,8 @@ B[26]={up(s,p,dt){const X=LX,m=W.m,go=W.go,Y=X.sim,hd=(x,z)=>{cyaw+=aw(W.A(x,z)-
  if(p==='sell'){if(s.sl&&s.sl.ok){go(X.VN.p.x+1,X.VN.p.z+5,{r:3});W.use(/Buy/,.5)}else hd(X.VN.p.x+3,300);return}
  if(p==='skate'){const a=time*.8;hd(-305+Math.sin(a)*34,-668+Math.cos(a)*30);if(h.gr){if(m.t>.5){m.t=0;inp.jp=1}}else{if(h.jn<2&&h.v.y<4&&h.v.y>-4)inp.jp=1;if(!s.tk&&h.v.y>-6&&(m.n=(m.n||0)+dt)>.1){m.n=0;const k=m.q=((m.q||0)+1)%5;inp.x=[0,0,0,-1,1][k];inp.y=[0,1,-1,0,0][k];inp.fp=1}}return}
  if(p==='train'||p==='soak'){st_();return}
+ if(p==='fare'){st_();const f=s.fr;if(f&&f.s==='ask'){if(f.rc)W.use(/Show/,.6);else if(f.q==='Officer'&&f.w>0&&m.t>.5&&f.w<1.1){m.t=0;Y.faK()}}return}
+ if(s.owe){let b=null,d=1e9;for(const q of [[-381.4,-34,1],[-381.4,-587,1],[-418.6,-613,-1],[-418.6,-26,-1]]){const e=W.dist(q[0],q[1]);if(e<d){d=e;b=q}}if(go(b[0]+b[2]*4,b[1]-8,{r:1.6}))W.use(/receipt/,.5);return}
  if(p==='surf'){st_();const f=s.surf;if(!f)return;if(f.s==='r')inp.x=cl(-(f.a*3+f.v*2),-1,1);else if(f.s==='w'&&f.d<7&&f.d>-3&&m.t>.6){m.t=0;inp.jp=1}return}
  if(p==='auf'){st_();const a=Y.au;if(a&&a.st==='w'){const q=Y.cPos()-a.b0;if(a.N.some(n=>!n.h&&Math.abs(q-n.t)<.4)&&m.t>.2){m.t=0;Y.auH()}}return}
  if(p==='eat'){st_();if(s.et&&m.t>.9){m.t=0;if(s.et.h>.62&&s.et.m>0)Y.etM();else if(s.et.h<.72||s.et.m<1&&s.et.h<.6)Y.etB()}return}
