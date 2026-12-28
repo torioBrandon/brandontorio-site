@@ -109,11 +109,20 @@ B[26]={up(s,p,dt){const X=LX,m=W.m,go=W.go,Y=X.sim,hd=(x,z)=>{cyaw+=aw(W.A(x,z)-
  if(p==='jazz'){st_();if(s.jz&&s.jz.st==='y'&&m.t>.42){m.t=0;Y.jzHit(s.jz.nx)}return}
  if(p==='sell'){if(s.sl&&s.sl.ok){go(X.VN.p.x+1,X.VN.p.z+5,{r:3});W.use(/Buy/,.5)}else hd(X.VN.p.x+3,300);return}
  if(p==='skate'){const a=time*.8;hd(-305+Math.sin(a)*34,-668+Math.cos(a)*30);if(h.gr){if(m.t>.5){m.t=0;inp.jp=1}}else{if(h.jn<2&&h.v.y<4&&h.v.y>-4)inp.jp=1;if(!s.tk&&h.v.y>-6&&(m.n=(m.n||0)+dt)>.1){m.n=0;const k=m.q=((m.q||0)+1)%5;inp.x=[0,0,0,-1,1][k];inp.y=[0,1,-1,0,0][k];inp.fp=1}}return}
- /* everybody is on the roof */if(s.HD&&s.zo!=='P'&&s.zo!=='H'){if(s.zo){const q=Y.wayTo('ramen');if(go(q[0],q[1],{r:3}))W.use(/back/,.8);return}if(h.p.y>66){hd(-57,52);return}if(h.p.x>-23){if(go(-19,58,{r:2}))hd(-60,58);return}if(go(-68,h.p.x>-60?58:54,{r:h.p.x>-60?1:2}))W.use(/roof/,.6);return}
+ if(p==='train'||p==='soak'){st_();return}
+ if(p==='surf'){st_();const f=s.surf;if(!f)return;if(f.s==='r')inp.x=cl(-(f.a*3+f.v*2),-1,1);else if(f.s==='w'&&f.d<7&&f.d>-3&&m.t>.6){m.t=0;inp.jp=1}return}
+ if(p==='auf'){st_();const a=Y.au;if(a&&a.st==='w'){const q=Y.cPos()-a.b0;if(a.N.some(n=>!n.h&&Math.abs(q-n.t)<.4)&&m.t>.2){m.t=0;Y.auH()}}return}
+ if(p==='eat'){st_();if(s.et&&m.t>.9){m.t=0;if(s.et.h>.62&&s.et.m>0)Y.etM();else if(s.et.h<.72||s.et.m<1&&s.et.h<.6)Y.etB()}return}
+ if(s.zo==='U'||s.zo==='T'||s.zo==='R'||s.zo==='B'){const k=s.HD?'ramen':X.near?X.near.q:'ramen',q=Y.wayTo(k);
+  if(s.zo==='U'){if(go(q[0],q[1],{r:3})){st_();W.use(/Get on|Go up/,.4)}return}
+  if(s.zo==='R'){const x=h.p.x+2700,z=h.p.z+300,up=k!=='beach';if(up?z<11:z>10){if(!(up&&Math.abs(x)<4&&z>7)){go(-2700,-290,{r:1.6});return}}if(up){if(go(-2700,-242,{r:2.4}))W.use(/back/,.6)}else if(go(-2696,-361,{r:3}))W.use(/Paddle/,.6);return}
+  const x=h.p.x+1500;if(k==='bath'){if(s.plg){if(x<0?go(-1498,802,{r:2}):0)return;if(x>=-3)go(-1488.5,814,{r:.5})}else if(go(-1560,800,{r:3}))W.use(/Aufguss/,.7);return}if(go(q[0],q[1],{r:3}))W.use(/back/,.7);return}
+ /* everybody is on the roof */if(s.HD&&s.zo!=='P'&&s.zo!=='H'){if(s.zo){const q=Y.wayTo('ramen');if(go(q[0],q[1],{r:3}))W.use(/back/,.8);return}if(h.p.y>66){hd(-57,52);return}if(h.p.x>-24){if(Math.abs(h.p.z-58)<3.2&&h.p.x<-14&&h.p.x>-24&&m.dr>0||go(-19,58,{r:2})){m.dr=m.dr>0?m.dr-dt:1.6;hd(-60,58)}else m.dr=0;return}m.dr=0;if(go(-68,h.p.x>-60?58:54,{r:h.p.x>-60?1:2}))W.use(/roof/,.6);return}
  const n=X.near,k=n?n.q:'';if(!n&&!s.zo){st_();return}
  if(s.zo==='H'){const x=h.p.x+1500,z=h.p.z+1000;/* around the couch, past the wardrobe, down the hall */const q=z<29?[7.6,30.4]:z<42.6?[6.6,43.6]:[7.4,47];if(go(q[0]-1500,q[1]-1000,{r:z<42.6?1:2.2})&&z>=42.6)W.use(/Go out/,.8);return}
  if(h.p.x<-24.6&&h.p.x>-73&&h.p.z>48.5&&h.p.z<67.5&&h.p.y<9&&!s.HD){go(-16,58,{r:1});return}
  if(s.zo==='P'){const c=Y.wayTo('ramen');if(!s.t.includes('dance')){const B_=(m.pB=m.pB===undefined?Math.random()<.5:m.pB),x=h.p.x+1500,z=h.p.z+560,on=B_?x>36:x<20;if(on?go(B_?-1452.4:-1500,-559,{r:3}):go(B_?(x>30||z>13&&z<18.5?-1462:-1471.7):(x<27||z>13&&z<18.5?-1482:-1471.7),-544.3,{r:1.4}))if(on)W.use(/class/,.6)}else{const x=h.p.x+1500;if(go(x<22||x>35?(x<22?(h.p.z<-546.5?-1482:-1471.7):(h.p.z<-546.5?-1461:-1471.7)):-1471.7,-544.3,{r:1.4})&&x>23&&x<34)W.use(/down/,.6)}return}
+ if(k==='beach'||k==='bath'){const q=Y.wayTo(k);if(go(q[0],q[1],{r:3})){st_();W.use(/Ride|Take the L/,.4)}return}
  if(s.zo&&s.zo!==(k==='vital'?'L':k==='game'?'S':'')){const q=Y.wayTo(k);if(go(q[0],q[1],{r:3}))W.use(/back/,.8);return}
  if(k==='vital'){if(s.zo){const q=Y.wayTo(k);if(go(q[0],q[1],{r:2.6}))W.use(/Climb/,.7)}else{const q=Y.wayTo(k);if(go(q[0],q[1],{r:3})){st_();W.use(/Ride/,.3)}}return}
  if(k==='game'){if(s.zo){const q=Y.wayTo(k);if(go(q[0],q[1],{r:3}))W.use(/Go up/,.9)}else{const q=Y.wayTo(k);if(go(q[0],q[1],{r:3})){st_();W.use(/Ride/,.3)}}return}

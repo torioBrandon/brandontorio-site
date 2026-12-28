@@ -64,7 +64,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 18 | Silly Underhead | `lvund.js` |
 | 19 | ATX Run Guide | `lvatx.js` |
 | 25 | Live Life | `lflife1-7.js` |
-| 26 | East Village | `lvev*.js` (streets `lvev2`, apartment `lvevapt`, dance studio `lvevpmt`, friends and dance class `lvev7`, home `lvev8`) |
+| 26 | East Village | `lvev*.js` (streets `lvev2`, apartment `lvevapt`, dance studio `lvevpmt`, friends and dance class `lvev7`, home `lvev8`, 1 Av station and the L `lvevsub`, Rockaway `lvevrock`, Bathhouse `lvevbath`, what you do in those places plus the spicy pot, Diana, Alex and Bryan `lvev9`) |
 | 30 | Race Day | `lvmar1.js`, `lvmar2.js` |
 | 31 | Hawaii | `lvhaw1-4` |
 | 32 | Whitley vs. the Non-Believers | `lvnon1.js`, `lvnon2.js`, `nb3.js` |

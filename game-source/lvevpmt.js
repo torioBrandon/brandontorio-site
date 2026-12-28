@@ -1,3 +1,4 @@
+const evBub=(c,t,s)=>bub(c,t,s);
 const evBeat=()=>secI*32+bi-(nt-AC.currentTime)/(30/124),evSng=()=>AC&&mus&&AC.state==="running"&&cur==="dance";
 /* PMT House of Dance. really on 25th Street; here it is at the top of First Avenue, because that is a long walk */
 const evPMT=w=>{TX.evWd=TX.evWd||[10,mkT(256,(g,n)=>{for(let i=0;i<12;i++){let y=-(i*67%90);while(y<n){const l=70+(i*31+y)%60;g.fillStyle=['#c99a62','#d2a56c','#bf8e56','#d9ae76'][(i*3+(y|0))&3];g.fillRect(i*n/12+.6,y+.6,n/12-1.2,l-1.2);g.fillStyle='rgba(90,50,20,.10)';for(let k=0;k<3;k++)g.fillRect(i*n/12+3+k*6,y+2,1,l-4);y+=l}}})];const F=[-807.6,-585],X3=-1500,Z3=-560,g=w.grp;w.PF=[F[0]+8,F[1]];w.PM=[X3,Z3];const bas=m=>{m.material=new T.MeshBasicMaterial({map:m.material.map,transparent:true});return m};

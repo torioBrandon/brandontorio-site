@@ -164,4 +164,13 @@ r("uniform vec2 p,cl;uniform vec3 dof;","uniform vec2 p,cl,exr;uniform sampler2D
 r("c=hToS(c*1.12);","c=hToS(c*1.08*clamp(pow(.30/max(texture2D(ex,vec2(.5)).r,.003),.62),exr.x,exr.y));")
 r("sk:{value:0},gk:RYK,","sk:{value:0},gk:RYK,ex:{value:null},exr:{value:new T.Vector2(1,1)},")
 r("const fresh=()=>{","const fresh=()=>{exn=0;")
+_a='put(9,S_)'
+assert s.count(_a)==1
+s=s.replace(_a,'put(9,X&&X.hdSn?S_.map(v=>v*X.hdSn()):S_)')
+_a='*step(a.b,.40)*step(.006,lum);'
+assert s.count(_a)==1
+s=s.replace(_a,'*step(a.b,.40)*step(.006,lum)*(1.-uHS.w);')
+_a='K[3]=wr;K[12]=c[18];'
+assert s.count(_a)==1
+s=s.replace(_a,'SS[3]=X&&X.hdSn&&X.hdSn()<1?1:0;'+_a)
 open('hd.js','w').write(s)
