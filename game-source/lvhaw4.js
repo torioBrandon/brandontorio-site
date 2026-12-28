@@ -59,6 +59,7 @@
  Object.defineProperties(X,Object.getOwnPropertyDescriptors({ts:1,song:'walkies',lock:1,fb:'Photo',sp:'',base:(x,z)=>ph==='hub'?0:h.p.y,run:()=>24,
   goal(){if(ph==='hub'&&!left().length&&!busy)return{p:gP_.set(DOOR[0],.2,DOOR[1]),l:''};return null},
   line(){return ph==='run'&&rph!=='lawn'?'<b>🏃</b> '+M().toFixed(1)+' <span style="opacity:.72;margin-left:8px">'+(X.fin&&rph==='end'?X.fin:ck())+'</span>':''},how(){return ph==='hub'&&!st.dn.length?'Walk to a picture to do it. Any order.':X.pr||''},
+  quit(){if(X.fd||busy||!['snk','atv','cards','run','luau'].includes(ph))return null;const k=ph;return['Leave',()=>{TMX_();bar('');if(k==='cards'){MYR=[];cHide()}if(k==='atv')BGY.visible=LED.visible=true;back(k)}]},
   use(){return ph==='hub'?hubU():null},fire(){if(X.fd)return;if(ph==='snk')snFire();else if(ph==='atv')atFire();else if(ph==='cards')cdFire()},
   get noGrass(){return ph==='snk'||ph==='hub'||ph==='cards'},
   get cam(){const f=cams[ph];if(!f){if(cam.fov!==(pt_()?66:60)){cam.fov=pt_()?66:60;cam.updateProjectionMatrix()}return null}return dt=>{f(dt);cam.position.copy(cp);if(shake>0){shake=Math.max(0,shake-dt*1.4);const k=shake*shake*1.6;cam.position.x+=(R_()-.5)*k;cam.position.y+=(R_()-.5)*k}cam.lookAt(clk)}},

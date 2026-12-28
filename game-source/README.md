@@ -72,6 +72,12 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 
 A level is a builder that draws the place and calls `solid(...)` for everything you can bump into, then returns an object the engine calls every frame: `up(dt)` (step), `use()` (the button by your hand), `cam` (own camera), `goal()`, `test()` (state for tests), `end()` (put everything back). HD hooks a level can set: `hdW` wet/water, `hdD` sun direction, `hdE` evening, `hdSp` space, `hdAu` autumn leaves, `hdIn` indoors, `noGrass`, `hdH` things to hide.
 
+Anything that takes over the controls must have a way out. Add `quit()` to the level: it returns `['Leave', fn]` while something is going on and nothing otherwise. The engine shows it as the white button beside Menu, and Escape does the same.
+
+Worlds you left give their graphics memory back after a few seconds (`trimW` in `build.py`, the last two are kept). They load again by themselves if you return, so do not keep your own copies of a world's shapes.
+
+The Puzzles bookcase: The Five Temples lives in `pub/temples/` and opens inside the game. The others are links in `PUZ` in `shelf.js`.
+
 ## Testing
 
 Run from this folder, after a build and after `bash app/getlibs.sh`:
