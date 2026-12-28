@@ -64,7 +64,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 18 | Silly Underhead | `lvund.js` |
 | 19 | ATX Run Guide | `lvatx.js` |
 | 25 | Live Life | `lflife1-7.js` |
-| 26 | East Village | `lvev*.js` (streets `lvev2`, apartment `lvevapt`, dance studio `lvevpmt`, friends and dance class `lvev7`, home `lvev8`, 1 Av station and the L `lvevsub`, Rockaway `lvevrock`, Bathhouse `lvevbath`, fare kiosks and the inside of the M14 bus `lvevbus`, the bus ride with the proof-of-payment check `lvevfare`, the camera that never clips and the "Who are you?" picker `lvevcam`, what you do in those places plus the spicy pot, Diana, Alex and Bryan `lvev9`) |
+| 26 | East Village | `lvev*.js` (streets `lvev2`, apartment `lvevapt`, dance studio `lvevpmt`, friends, who is with you and dance class `lvev7`, home `lvev8`, 1 Av station and the L `lvevsub`, Rockaway `lvevrock`, Bathhouse `lvevbath`, fare kiosks and the inside of the M14 bus `lvevbus`, the bus ride with the proof-of-payment check `lvevfare`, the camera that never clips and the "Who are you?" and "Who do you wanna invite?" screens `lvevcam`, what you do in those places plus the spicy pot, Diana, Alex and Bryan `lvev9`) |
 | 30 | Race Day | `lvmar1.js`, `lvmar2.js` |
 | 31 | Hawaii | `lvhaw1-4` |
 | 32 | Whitley vs. the Non-Believers | `lvnon1.js`, `lvnon2.js`, `nb3.js` |
