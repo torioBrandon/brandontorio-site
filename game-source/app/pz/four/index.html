@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ten Past Four</title><meta name="claude:search" content="A quiet first-person point-and-move puzzle game, like Myst, set in one big house at night. A stopped clock over the fireplace, seven puzzles, a hidden stair, hints that work from any room, and progress saved in the browser."><meta name="description" content="A quiet puzzle game set in Brandon's house. The clock over the hearth has stopped. Find out how the house works and start it again.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e4c8;--gold:#d9a95a;--dark:#14100c;--paper:#e8d9b6;--pen:#2b1d12}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0907;color:var(--ink);font:19px/1.45 "EB Garamond",Georgia,serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #7fe0e0;outline-offset:3px}
+[hidden]{display:none!important}
+#g{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#g.d{cursor:grabbing}#c{width:100%;height:100%;display:block}
+#h button{position:absolute;left:0;top:0;border-radius:50%;margin:0}
+#h .x{z-index:2;width:62px;height:62px;margin:-31px 0 0 -31px}#h .x::before{content:"";position:absolute;inset:14px;border:2px solid #ffe9bfcc;border-radius:50%;box-shadow:0 0 12px #000a,inset 0 0 8px #0006;background:#ffe0a01f;transition:transform .15s,background .15s}#h .x:hover::before,#h .x:focus-visible::before{transform:scale(1.25);background:#ffe0a066}
+#h .x span,#h .o span{position:absolute;left:50%;top:100%;transform:translate(-50%,-4px);white-space:nowrap;font-size:17px;padding:2px 10px;background:#14100ce0;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+#h button:hover span,#h button:focus-visible span,.lit #h span{opacity:1!important}
+#h .o{cursor:zoom-in}.lit #h .o::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(#ffe6a8 0,#ffcf7a55 35%,#0000 70%);animation:p 1.1s infinite alternate}@keyframes p{to{transform:scale(1.35)}}
+#bar{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;z-index:6}#bar button,.act button{background:#1b140eeb;border:1px solid #7a5c32;border-radius:8px;padding:9px 15px;min-height:46px}#bar button:hover,.act button:hover{background:#38281a}
+#inv{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;background:#14100ccc;border:1px solid #7a5c32;border-radius:8px;padding:8px 14px}
+#say{position:fixed;left:50%;bottom:max(74px,calc(60px + env(safe-area-inset-bottom)));transform:translateX(-50%);width:max-content;max-width:min(92vw,620px);background:#14100cf0;border:1px solid #7a5c32;border-radius:8px;padding:11px 18px;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:9}#say.on{opacity:1}
+#cl{position:fixed;inset:0;background:#080604f5;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:70px 0 max(12px,env(safe-area-inset-bottom))}
+#cw{position:relative;width:min(100vw,calc((100dvh - 170px)*4/3),1180px);aspect-ratio:4/3;overflow:hidden;box-shadow:0 0 60px #000;user-select:none;-webkit-user-select:none}#cw img{position:absolute;pointer-events:none;-webkit-user-drag:none}#cw .f{inset:0;width:100%;height:100%}#cw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#cw button.z{position:absolute;border-radius:8px}#cw button.z:hover{box-shadow:0 0 0 2px #ffe0a055}.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 12px;min-height:46px}
+#cw .t{position:absolute;color:#2a1a0d;font-family:"IM Fell English",Georgia,serif;text-align:center}
+.bk{background:var(--paper);background-image:radial-gradient(#0000 60%,#7d5a2a55),repeating-linear-gradient(#0000 0 3px,#a07b3c0a 3px 4px);color:var(--pen);font:21px/1.5 "IM Fell English",Georgia,serif;width:min(94vw,640px);max-height:calc(100dvh - 190px);overflow:auto;padding:30px clamp(20px,6vw,54px);border-radius:3px;box-shadow:0 0 50px #000}.bk p{margin:0 0 14px}.bk h2{font:italic 27px/1.2 "IM Fell English",serif;margin:0 0 14px}.bk svg{width:52px;height:52px;vertical-align:middle}
+#st{position:fixed;inset:0;z-index:20;background:#0b0907 url(img/cover.webp) center 30%/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:clamp(22px,6vw,76px);padding-bottom:max(40px,env(safe-area-inset-bottom));transition:opacity 1s}#st::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 20%,#0b0907e8 82%)}#st>*{position:relative}
+#st h1{font:400 clamp(46px,11vw,104px)/.98 "IM Fell English",serif;margin:0 0 12px}#st p{max-width:31em;margin:0 0 20px;font-size:20px}.go{display:flex;gap:12px;flex-wrap:wrap}.go button{background:#d9a95a;color:#1c1208;font-weight:600;border-radius:8px;padding:12px 24px;font-size:20px}.go button+button{background:#1b140eeb;color:var(--ink);border:1px solid #7a5c32}
+#ld{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:30;transition:width .3s}
+#h .nx::before{border-color:#7fe0ff!important;box-shadow:0 0 22px 6px #4fc8ff!important}@media(min-aspect-ratio:1/1){.cv #say{bottom:auto;top:74px}}@media(max-width:560px){body{font-size:18px}#bar button{padding:8px 11px}.bk{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="g"><canvas id="c" role="img" aria-label="The room around you. Drag to look."></canvas><div id="h"></div></div>
+<div id="bar" hidden><button id="bl">Light a match</button><button id="bj">Journal</button><button id="bh">Hint</button><button id="bs" aria-pressed="true">Sound on</button></div>
+<div id="inv" hidden>You are carrying an iron crank</div>
+<div id="cl" hidden role="dialog" aria-label="Close view"><div id="cw"></div><div class="act" id="ac"></div></div>
+<div id="say" role="status"></div><div id="ld"></div>
+<div id="st"><h1>Ten Past Four</h1><p>Evening, and nobody home. The clock over the hearth has stopped, and so has everything else. Brandon's house was built to run on something. Find out what, and start it again.</p><div class="go"><button id="s1">Begin</button><button id="s2" hidden>Start over</button></div></div>
+<script src="game.js"></script></body></html>

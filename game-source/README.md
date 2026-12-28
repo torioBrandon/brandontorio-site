@@ -1,0 +1,108 @@
+# The Not Club: source and guide
+
+A browser 3D cartoon game (Three.js r128, plain JavaScript, no framework). One bookshelf of stories, about thirty of them, starring Brandon and his friends. This guide is written so that a new Claude session with no history can carry on.
+
+- **Main public copy (the one friends have the link to):** https://claude.ai/artifact/HSeUUrsLWchS1wNU7C6J1V
+- **Copy on GitHub Pages:** https://toriobrandon.github.io/brandontorio-site/play/ . It also installs on a phone or iPad and then works with no internet.
+- Saved progress belongs to one browser at one address, so the two copies do not share it.
+
+## Change something, start to finish
+
+```
+cd game-source
+# edit a file (table below)
+bash build.sh                  # joins everything into index.html, prints the size, reports typing mistakes
+python3 tests/shot.py x.py     # look at it (see Testing)
+bash app/make_offline.sh       # rebuilds ../play from pub/  (first run downloads the libraries)
+```
+
+Then publish both copies:
+1. **GitHub Pages:** commit `play/` and `game-source/`, push to `main`. It is live a minute or two later. Installed copies pick up only the files that changed.
+2. **The claude.ai page:** publish `pub/index.html` as `index.html` to the artifact above, on the live version (read it first), and leave its other files alone. Only the Claude account that owns the page can do this. From another account, publish a new page and tell Brandon the link is different.
+
+Needs: Python 3, Node, Chrome, and `pip install playwright` for the tests.
+
+## Where things are
+
+| What | File |
+|---|---|
+| Page, engine, movement, collisions, camera, sound | `index0.html` |
+| Order everything is joined in, and small patches | `build.py`, `build.sh`, `mkfree.py`, `mkhaw.py` |
+| People: bodies, faces, hair, clothes | `cast.py`, `cast2.js`, `cast3.js`, `kids.js`, `kids2.js` |
+| The bookcases | `shelf.js`, **generated** by `python3 mkcases.py` from `cases*.js`; looks in `shelf.css` |
+| HD look (sky, wet roads, leaves, light) | `hd.js`, **generated** by `python3 aaa.py` |
+| Title screen scenes | `reel.js` |
+| Menu | `menu.js` |
+| "Watch it play" (the computer plays each story) | `watch.js`, `watchb.js` |
+| Extra solid boxes, by level, in world coordinates | `xs.json` |
+| Separate pages: Lakewood remaster, farm, 2005-style online game | `pub/skyler`, `pub/farm`, `pub/old` |
+| Puzzle games Ten Past Four and Ten Past Nine | `app/pz/four`, `app/pz/nine` |
+
+Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `lvnim3.js` or `lvnon3.js`: the build writes them. For Hawaii edit `lvhaw1.src.js` and `lvhaw2.src.js`.
+
+### Level numbers
+
+| No. | Story | Main files |
+|---|---|---|
+| 0 | Big Bang | `bang.js` |
+| 1 | Skyler | `index0.html`, `temples.js`, `shrine.js`, `sham.js` |
+| 2 / 24 | Brandon's House, past / present | `house18.js`, `lvh.js` |
+| 3 | Run Club | `lv2.js` |
+| 4 | Harwood Algebra | `lvhw.js` |
+| 5 | Short Film | `lvdbz.js` |
+| 6 / 20 | Captain Bob 1 / 2 | `lvbob.js`, `lvb2.js` |
+| 7 | Samurai Vivek | `lvvivek.js` |
+| 8, 9, 21, 22 | Would You Rather: meat, pets, bulls, closet | `lvmeat.js`, `lvpets.js`, `lvwyr.js` |
+| 10 | Mr. Somebody | `lvsome.js` |
+| 11 | Fire Hydrant | `lvhyd.js` |
+| 12 | Nanny's House | `lvnan.js`, `pub/nanny.js` |
+| 13 | Pickleball | `lvpk.js` |
+| 14 | Brown Brothers | `lvbro.js` |
+| 15 | Game Night | `lvch.js` |
+| 16 | Free Play | `lvfree1-4.js`, `planets.js`, `lvgems.js`, `lvgym.js`, `lvcity.js` |
+| 17 | American Chaos | `lvbad.js` |
+| 18 | Silly Underhead | `lvund.js` |
+| 19 | ATX Run Guide | `lvatx.js` |
+| 25 | Live Life | `lflife1-7.js` |
+| 26 | East Village | `lvev*.js` (streets `lvev2`, apartment `lvevapt`, dance studio `lvevpmt`, friends and dance class `lvev7`, home `lvev8`) |
+| 30 | Race Day | `lvmar1.js`, `lvmar2.js` |
+| 31 | Hawaii | `lvhaw1-4` |
+| 32 | Whitley vs. the Non-Believers | `lvnon1.js`, `lvnon2.js`, `nb3.js` |
+| 33 | Boohoo | `lvnim1.js`, `lvnim2.js`, `nm3.js` |
+
+A level is a builder that draws the place and calls `solid(...)` for everything you can bump into, then returns an object the engine calls every frame: `up(dt)` (step), `use()` (the button by your hand), `cam` (own camera), `goal()`, `test()` (state for tests), `end()` (put everything back). HD hooks a level can set: `hdW` wet/water, `hdD` sun direction, `hdE` evening, `hdSp` space, `hdAu` autumn leaves, `hdIn` indoors, `noGrass`, `hdH` things to hide.
+
+## Testing
+
+Run from this folder, after a build and after `bash app/getlibs.sh`:
+
+- `python3 tests/shot.py my.py` opens the game with the clock stopped and runs `my.py`, where `pg` is the page. In the page, `__g.startLv(26)` starts a level, `__g.step(.033)` moves time on, `__g.draw(.01)` draws one frame, `__g.h.p` is where you are, `__g.near(x,z)` lists the solids there.
+- `IDS='[26]' python3 tests/shot.py tests/npc.py` finds people walking through things. `REEL=1` does the title screen.
+- `IDS=26 python3 tests/shot.py tests/coltest.py` pushes the player at everything and reports what he passes through.
+- `IDS='[0,1,26]' python3 tests/shot.py tests/hdqa.py` switches HD on and off and reports graphics errors.
+- `python3 tests/shot.py tests/nav.py` works the bookcases.
+
+After every level change: play it to the end with the Watch player, look at it at 1200x760, 390x844 and 844x390, in normal and in HD, and check the sound version too, since steps on the beat come from the music clock.
+
+## House rules
+
+**Playing**
+- Everything a person needs to do is obvious or has an objective. No dead ends. Hints come after a while; nobody is babied. The players are adults and get bored of repetition.
+- No walking through things and no invisible walls. Colliders fit what you see.
+- Normal and HD are the same game. HD everywhere except the puzzles and Simulated Life; American Chaos keeps it.
+- As little on screen as possible, above all on a phone. Lettering is always straight. Say exactly which button or gesture to use.
+- When Brandon gives a line, use it word for word. Do not add many of your own.
+
+**Names and privacy (these pages are public)**
+- First names and nicknames only. No surnames, street addresses, apartment or building names, phone numbers, or anything out of private messages. That goes for comments and commit messages too.
+- Kid-friendly. Good-natured jokes only.
+- Original designs: no copyrighted characters, brand logos, song lyrics or real artworks. Real places may be named in plain letters, kindly.
+
+**Names that get mixed up**
+- Witherwings is Brandon, Clawfoot is Cristian, Yellowtail is Taha.
+- Cristian and Christian are two people. Christian is the pickleball opponent and the Chairman.
+- It is Silly Underhead, never Underhead. It is Beth.
+
+**Working with Brandon**
+- He wants finished changes published straight to the public game, with no preview step.
+- He plays on a computer and a phone and reports what he sees; believe the report and reproduce it.
