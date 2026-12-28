@@ -30,7 +30,7 @@ Needs: Python 3, Node, Chrome, and `pip install playwright` for the tests.
 | Order everything is joined in, and small patches | `build.py`, `build.sh`, `mkfree.py`, `mkhaw.py` |
 | People: bodies, faces, hair, clothes | `cast.py`, `cast2.js`, `cast3.js`, `kids.js`, `kids2.js` |
 | The bookcases | `shelf.js`, **generated** by `python3 mkcases.py` from `cases*.js`; looks in `shelf.css` |
-| HD look (sky, wet roads, leaves, light) | `hd.js`, **generated** by `python3 aaa.py` |
+| HD look (sky, wet roads, leaves, light) | `hd.js`, edit it directly (`aaa.py` made the first version long ago; do not run it) |
 | Title screen scenes | `reel.js` |
 | Menu | `menu.js` |
 | "Watch it play" (the computer plays each story) | `watch.js`, `watchb.js` |
@@ -112,3 +112,10 @@ After every level change: play it to the end with the Watch player, look at it a
 **Working with Brandon**
 - He wants finished changes published straight to the public game, with no preview step.
 - He plays on a computer and a phone and reports what he sees; believe the report and reproduce it.
+
+## Speed notes
+
+- `build.py` `SPL`: worlds in this set have their big meshes cut into blocks so only what is on screen is drawn. Only East Village gains from it; it made the others no faster. Code that needs a mesh's whole triangle list must read `userData.ixF`, not `geometry.index`.
+- Places that are switched off are skipped when positions are updated, so set `visible` before relying on `matrixWorld`.
+- HD: grass is skipped where there is no lawn nearby (levels with `hdGO`), and shadows redraw every other frame once the picture has had to step down.
+- Picture sharpness drops when frames run slow and climbs back when they do not.

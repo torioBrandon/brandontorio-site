@@ -1,3 +1,4 @@
+raise SystemExit('Old. hd.js is edited by hand now; running this would undo that work.')
 # the bigger look: builds hd.js from hd_base.js
 import re
 s=open('bk_pg/hd_before_aaa.js').read()
