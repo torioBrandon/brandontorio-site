@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://toriobrandon.github.io/brandontorio-site/images/og-brandon-torio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
@@ -105,6 +105,6 @@
 <script>
 const f=document.getElementById('contact-form'),s=document.getElementById('form-status');f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='Sending...';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();s.textContent='Sent. Thanks, I will get back to you.'}else{s.textContent='Something went wrong. Try again or reach out on LinkedIn.'}}catch(err){s.textContent='Something went wrong. Try again or reach out on LinkedIn.'}b.disabled=false});
 </script>
-<script src="nav.js?v=4" defer></script>
+<script src="nav.js?v=5" defer></script>
 </body>
 </html>

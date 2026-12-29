@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://toriobrandon.github.io/brandontorio-site/images/og-brandon-torio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
@@ -35,18 +35,16 @@
   <article class="case">
     <div class="case-meta">RunSybil &middot; July 2026 to present</div>
     <h2>Product Management: RunSybil Continuous Coverage</h2>
-    <p>RunSybil provides customers with agentic security testing for web applications, proving which vulnerabilities are real, high-impact exploitable weaknesses.</p>
-    <p>I co-led Continuous Coverage from early concept to its public launch. For this launch, I did the following:</p>
+    <p>RunSybil's <a class="textlink" href="https://www.runsybil.com/platform" target="_blank" rel="noopener">platform</a> uses AI agents to find, exploit, and validate real vulnerabilities in web applications and APIs.</p>
+    <p>I co-led Continuous Coverage, which launched publicly on October 29, 2026. I wrote the <a class="textlink" href="https://www.runsybil.com/blog/introducing-continuous-coverage-test-every-change-with-sybil" target="_blank" rel="noopener">launch post</a> and the product changelogs for <a class="textlink" href="https://www.runsybil.com/blog/changelog-october-2026" target="_blank" rel="noopener">October</a> and <a class="textlink" href="https://www.runsybil.com/blog/changelog-november-2026" target="_blank" rel="noopener">November</a>.</p>
+    <p>What it does, from the launch post and <a class="textlink" href="https://www.runsybil.com/solutions/continuous-security-testing" target="_blank" rel="noopener">product page</a>:</p>
     <ul>
-      <li>Built a design-partner preview to test early concepts with customers: what should trigger a test, which change signals matter, and what guardrails they'd need before we locked the design</li>
-      <li>Ran MVP backlog grooming with engineering and pushed for a dedicated engineering owner for the project</li>
-      <li>Set product rules for how testing is scheduled. For example, Sybil can't check for changes less often than it tests, so a scheduled test never runs with nothing new in it</li>
-      <li>Ran functional reviews of the build before launch and turned them into prioritized UI fixes</li>
-      <li>Redesigned the Continuous tab as a clickable prototype built on one simple model: switches set what Sybil watches (code for white box, the live site for black box), and each test draft is the one place to include or skip changes</li>
-      <li>Wrote the launch blog post, captured its product screenshots, made a launch video for social, and added the feature to the customer-facing product roadmap deck</li>
+      <li>Checks for changes as often as daily, in merged code and on the live attack surface</li>
+      <li>Groups changes into areas, ranks each by risk, and explains why it's worth testing</li>
+      <li>Runs tests weekly, monthly, quarterly, or on demand, either automatically or after a person approves the draft</li>
+      <li>Logs every cycle, even when nothing needed testing</li>
     </ul>
-    <p class="metric">Continuous Coverage launched publicly on October 29, 2026. Read the launch post I wrote: <a class="textlink" href="https://www.runsybil.com/blog/introducing-continuous-coverage-test-every-change-with-sybil" target="_blank" rel="noopener">Introducing Continuous Coverage: Test Every Change with Sybil</a></p>
-    <figure><img width="1880" height="1162" loading="lazy" src="images/01-continuous-tab.png" alt="Sybil's Continuous tab showing Continuous Coverage on, daily GitHub and attack surface checks, and the code and endpoint changes selected for the next test"><figcaption>The Continuous tab: Sybil checks code and the live site every day, flags what changed since the last test, ranks each change by risk, and explains why it's worth testing.</figcaption></figure>
+    <figure><img width="1880" height="1162" loading="lazy" src="images/01-continuous-tab.png" alt="Sybil's Continuous tab showing Continuous Coverage on, daily GitHub and attack surface checks, and the code and endpoint changes selected for the next test"><figcaption>The Continuous tab, with the changes selected for the next test. Screenshots are from RunSybil's public <a class="textlink" href="https://www.runsybil.com/solutions/continuous-security-testing" target="_blank" rel="noopener">product page</a>.</figcaption></figure>
     <div class="gallery cols-2">
       <figure><img width="1600" height="1200" loading="lazy" src="images/02-black-box-card.png" alt="Continuous Coverage for a black box app with GitHub off, showing new endpoints Sybil found in four attack surface areas"><figcaption>Black box: with no code access, Sybil re-crawls the live app and flags new endpoints by area.</figcaption></figure>
       <figure><img width="1600" height="1200" loading="lazy" src="images/03-white-box-card.png" alt="Three code change areas (Billing, Account access, Checkout), each ranked by risk with Sybil's explanation of why it's worth testing"><figcaption>White box: with code connected, Sybil groups merged changes into areas, ranks each by risk, and lists the files behind it.</figcaption></figure>
@@ -117,6 +115,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
-<script src="nav.js?v=4" defer></script>
+<script src="nav.js?v=5" defer></script>
 </body>
 </html>
