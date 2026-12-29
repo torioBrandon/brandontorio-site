@@ -17,5 +17,4 @@ Brandon Torio is the person. SparkSide and Wave Station are his projects.
 - [SparkSide](https://toriobrandon.github.io/brandontorio-site/sparkside.html): stop-motion animation, essays and action figure photography
 - [Music](https://toriobrandon.github.io/brandontorio-site/music.html): production, covers, remixes and scoring
 - [Wave Station](https://toriobrandon.github.io/brandontorio-site/wave-station.html): original music project
-- [Misc Projects](https://toriobrandon.github.io/brandontorio-site/misc-projects.html): neuroscience research and game interface work
 - [Contact](https://toriobrandon.github.io/brandontorio-site/contact.html): contact form, all profiles and view counts

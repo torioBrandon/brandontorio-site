@@ -141,6 +141,13 @@ figcaption{font-family:var(--sans);color:var(--muted);font-size:.8rem;margin-top
 .gallery.feature{grid-template-columns:repeat(4,1fr)}
 .gallery.feature figure:first-child{grid-area:span 2/span 2}
 .gallery.feature figure:first-child img{height:100%}
+/* music: one wide photo, two tall, four small */
+.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:64px}
+.collage figure{margin:0;aspect-ratio:3/2;position:relative}
+.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.collage figure:first-child{grid-column:span 2}
+.collage figure:nth-child(2),.collage figure:nth-child(3){aspect-ratio:auto}
+.collage figure:nth-child(2) img,.collage figure:nth-child(3) img{object-position:50% 20%}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:16px}
 .tile{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;transition:border-color .15s}
 .tile:hover{border-color:var(--accent)}
@@ -169,6 +176,8 @@ footer p{color:var(--muted);font-size:.85rem;margin:12px auto 0;max-width:none}
   .link-groups{grid-template-columns:1fr 1fr;gap:32px 24px}
 }
 @media (max-width:700px){
+  .collage{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:48px}
+  .collage figure:nth-child(2),.collage figure:nth-child(3){aspect-ratio:2/3}
   h1{font-size:2.1rem}
   .page-head{padding-top:48px}
   .page-head.hero{grid-template-columns:1fr;gap:32px}
