@@ -9,12 +9,14 @@
 <meta property="og:title" content="Photo | Brandon Torio">
 <meta property="og:description" content="Photography and imagery: action figure photography, album and single art, and corporate imagery.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul class="menu">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
     <li><a href="index.html">Home</a></li>
     <li class="has-sub"><a href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
       <ul class="sub"><li><a href="misc-projects.html">Misc Projects</a></li></ul></li>
@@ -46,6 +48,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
-<script src="nav.js" defer></script>
+<script src="nav.js?v=3" defer></script>
 </body>
 </html>

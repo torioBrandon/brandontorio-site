@@ -12,12 +12,14 @@
 <meta property="og:url" content="https://toriobrandon.github.io/brandontorio-site/misc-projects.html">
 <meta property="og:image" content="https://toriobrandon.github.io/brandontorio-site/images/og-brandon-torio.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul class="menu">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
     <li><a href="index.html">Home</a></li>
     <li class="has-sub"><a class="active" href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
       <ul class="sub"><li><a class="active" aria-current="page" href="misc-projects.html">Misc Projects</a></li></ul></li>
@@ -40,7 +42,7 @@
       <li>Learned NumPy, denoised data, and read and interpreted voxel-wise fMRI data</li>
       <li>Made videos explaining lab members' research &mdash; one won first place at the Texas Student Research Showdown (<a class="textlink" href="https://thedailytexan.com/2021/04/04/earworm-virtual-reality-projects-win-top-prizes-at-2021-texas-research-showdown/" target="_blank" rel="noopener">read about it</a>)</li>
     </ul>
-    <div class="gallery gallery-3"><figure><img width="726" height="436" loading="lazy" src="images/wVo6c_fH0hhA.png" alt="Python functions comparing LSS and LSA methods for fMRI analysis"></figure><figure><img width="1492" height="838" loading="lazy" src="images/6xl-B33kamRE.webp" alt="BrainIAK, the Brain Imaging Analysis Kit, home page"></figure><figure><img width="812" height="432" loading="lazy" src="images/mSp_xTySiBK4.png" alt="Heat map of simulated fMRI activity by voxel over time"></figure></div>
+    <div class="gallery cols-3 wide"><figure><img width="726" height="436" loading="lazy" src="images/wVo6c_fH0hhA.png" alt="Python functions comparing LSS and LSA methods for fMRI analysis"></figure><figure><img width="1492" height="838" loading="lazy" src="images/6xl-B33kamRE.webp" alt="BrainIAK, the Brain Imaging Analysis Kit, home page"></figure><figure><img width="812" height="432" loading="lazy" src="images/mSp_xTySiBK4.png" alt="Heat map of simulated fMRI activity by voxel over time"></figure></div>
   </article>
 
   <article class="case">
@@ -63,6 +65,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
-<script src="nav.js" defer></script>
+<script src="nav.js?v=3" defer></script>
 </body>
 </html>

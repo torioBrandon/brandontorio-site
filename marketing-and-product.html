@@ -12,12 +12,14 @@
 <meta property="og:url" content="https://toriobrandon.github.io/brandontorio-site/marketing-and-product.html">
 <meta property="og:image" content="https://toriobrandon.github.io/brandontorio-site/images/og-brandon-torio.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul class="menu">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
     <li><a href="index.html">Home</a></li>
     <li class="has-sub"><a class="active" aria-current="page" href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
       <ul class="sub"><li><a href="misc-projects.html">Misc Projects</a></li></ul></li>
@@ -47,7 +49,7 @@
     </ul>
     <p class="metric">Continuous Coverage launched publicly on October 29, 2026. Read the launch post I wrote: <a class="textlink" href="https://www.runsybil.com/blog/introducing-continuous-coverage-test-every-change-with-sybil" target="_blank" rel="noopener">Introducing Continuous Coverage: Test Every Change with Sybil</a></p>
     <figure><img width="1880" height="1162" loading="lazy" src="images/01-continuous-tab.png" alt="Sybil's Continuous tab showing Continuous Coverage on, daily GitHub and attack surface checks, and the code and endpoint changes selected for the next test"><figcaption>The Continuous tab: Sybil checks code and the live site every day, flags what changed since the last test, ranks each change by risk, and explains why it's worth testing.</figcaption></figure>
-    <div class="gallery gallery-3">
+    <div class="gallery cols-2">
       <figure><img width="1600" height="1200" loading="lazy" src="images/02-black-box-card.png" alt="Continuous Coverage for a black box app with GitHub off, showing new endpoints Sybil found in four attack surface areas"><figcaption>Black box: with no code access, Sybil re-crawls the live app and flags new endpoints by area.</figcaption></figure>
       <figure><img width="1600" height="1200" loading="lazy" src="images/03-white-box-card.png" alt="Three code change areas (Billing, Account access, Checkout), each ranked by risk with Sybil's explanation of why it's worth testing"><figcaption>White box: with code connected, Sybil groups merged changes into areas, ranks each by risk, and lists the files behind it.</figcaption></figure>
     </div>
@@ -65,7 +67,7 @@
       <li>Defined the success metrics used to track it</li>
     </ul>
     <p class="metric">After one year, the product made up about 10% of testing volume and 5% of revenue.</p>
-    <div class="gallery gallery-3"><figure><img width="1600" height="867" loading="lazy" src="images/WXXjx9nO8rGA.png" alt="Synack web page introducing API Security Testing"></figure><figure><img width="1340" height="1061" loading="lazy" src="images/dx6Bk-WReve0.png" alt="Synack web page on API security testing: attack traffic, critical vulnerabilities and headless endpoints"></figure><figure><img width="1473" height="983" loading="lazy" src="images/6BJTtqwiOFDq.webp" alt="Synack blog post by Brandon Torio, &quot;3 Common API Vulnerabilities We've Found (So Far)&quot;"></figure></div>
+    <div class="gallery cols-3"><figure><img width="1600" height="867" loading="lazy" src="images/WXXjx9nO8rGA.png" alt="Synack web page introducing API Security Testing"></figure><figure><img width="1340" height="1061" loading="lazy" src="images/dx6Bk-WReve0.png" alt="Synack web page on API security testing: attack traffic, critical vulnerabilities and headless endpoints"></figure><figure><img width="1473" height="983" loading="lazy" src="images/6BJTtqwiOFDq.webp" alt="Synack blog post by Brandon Torio, &quot;3 Common API Vulnerabilities We've Found (So Far)&quot;"></figure></div>
   </article>
 
   <article class="case">
@@ -76,7 +78,7 @@
       <li>Defined the customer experience, content organization, and visual design principles</li>
       <li>Worked with IT to build the functionality on top of existing wireframes</li>
     </ul>
-    <div class="gallery gallery-3">
+    <div class="gallery cols-3">
       <figure><img width="1442" height="1035" loading="lazy" src="images/HBF41smXLhog.png" alt="Silicon Labs training series page for Mesh Networking: Thread"></figure>
       <figure><img width="1389" height="1240" loading="lazy" src="images/hE44-9EPEfc8.png" alt="Silicon Labs training library listing with filters, curriculum, videos and webinars"><figcaption>Original wireframe</figcaption></figure>
       <figure><img width="1295" height="1039" loading="lazy" src="images/8VxPxm_us96X.webp" alt="Silicon Labs page explaining a true random number generator"><figcaption>Final portal</figcaption></figure>
@@ -91,7 +93,7 @@
       <li>Worked with product marketing on page organization and copy editing</li>
       <li>Created explanatory images and GIFs for each feature</li>
     </ul>
-    <div class="gallery"><figure><img width="1284" height="605" loading="lazy" src="images/6BGSWJTTY0rA.png" alt="Silicon Labs IoT product security table comparing features by tier"></figure><figure><img width="1296" height="1141" loading="lazy" src="images/PIvPlLkcacsE.webp" alt="Silicon Labs company page on LinkedIn"></figure></div>
+    <div class="gallery cols-2"><figure><img width="1284" height="605" loading="lazy" src="images/6BGSWJTTY0rA.png" alt="Silicon Labs IoT product security table comparing features by tier"></figure><figure><img width="1296" height="1141" loading="lazy" src="images/PIvPlLkcacsE.webp" alt="Silicon Labs company page on LinkedIn"></figure></div>
   </article>
 
   <article class="case">
@@ -117,6 +119,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
-<script src="nav.js" defer></script>
+<script src="nav.js?v=3" defer></script>
 </body>
 </html>

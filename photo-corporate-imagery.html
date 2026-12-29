@@ -9,12 +9,14 @@
 <meta property="og:title" content="Corporate Imagery | Brandon Torio">
 <meta property="og:description" content="Corporate product photography and graphics created for Silicon Labs.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul class="menu">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
     <li><a href="index.html">Home</a></li>
     <li class="has-sub"><a href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
       <ul class="sub"><li><a href="misc-projects.html">Misc Projects</a></li></ul></li>
@@ -30,13 +32,13 @@
 
 <section class="wrap">
   <h2>Product and promotional images for Silicon Labs</h2>
-  <div class="gallery"><figure><img width="1200" height="627" loading="lazy" src="images/i7618AgfaOeo.png" alt="&quot;Security in IoT&quot; banner with a vault door on a microchip"></figure><figure><img width="612" height="460" loading="lazy" src="images/5giVshwLQbDs.webp" alt="Silicon Labs FG22 chip over a red-tinted produce aisle"></figure><figure><img width="1600" height="1203" loading="lazy" src="images/6pMOiEBatxhX.jpg" alt="Technician working at a lab machine"></figure></div>
+  <div class="gallery cols-3"><figure><img width="1200" height="627" loading="lazy" src="images/i7618AgfaOeo.png" alt="&quot;Security in IoT&quot; banner with a vault door on a microchip"></figure><figure><img width="612" height="460" loading="lazy" src="images/5giVshwLQbDs.webp" alt="Silicon Labs FG22 chip over a red-tinted produce aisle"></figure><figure><img width="1600" height="1203" loading="lazy" src="images/6pMOiEBatxhX.jpg" alt="Technician working at a lab machine"></figure></div>
   <h2>Random number generator GIF</h2>
   <p>An animation I created for the Silicon Labs website to show the difference between a pseudo-random number generator and a "true" random number generator.</p>
-  <div class="gallery"><figure><img width="1280" height="411" loading="lazy" src="images/E-Opa-O-90c8.gif" alt="Animation comparing pseudo-random and true random number generators"></figure></div>
+  <div class="gallery cols-1"><figure><img width="1280" height="411" loading="lazy" src="images/E-Opa-O-90c8.gif" alt="Animation comparing pseudo-random and true random number generators"></figure></div>
   <h2>Product images in action</h2>
   <p>Product images I shot and edited that appeared in Silicon Labs press releases, on the corporate website, on social media, and in third-party press coverage.</p>
-  <div class="gallery"><figure><img width="1600" height="900" loading="lazy" src="images/w6awBt176UNd.webp" alt="Arrow article on electric vehicles using a Silicon Labs board photo"></figure></div>
+  <div class="gallery cols-1"><figure><img width="1600" height="900" loading="lazy" src="images/w6awBt176UNd.webp" alt="Arrow article on electric vehicles using a Silicon Labs board photo"></figure></div>
   <p class="small-note"><a class="textlink" href="photo.html">&larr; Back to Photo</a></p>
 </section>
 
@@ -49,6 +51,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
-<script src="nav.js" defer></script>
+<script src="nav.js?v=3" defer></script>
 </body>
 </html>
