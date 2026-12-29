@@ -1,8 +1,8 @@
 /* ===== watch mode: the game plays itself, start to finish ===== */
 const WATCH=(()=>{const W={on:0,hold:0},R_=Math.random;let t=0,qT=0,bT=0,uT=0,sT=0,det=0,ds=1,sx=0,sz=0,sN=0,ph='',phT=0,lp='',M_={},qk='';
  const pill=document.createElement('div');pill.style.cssText='position:fixed;right:calc(12px + env(safe-area-inset-right,0px));top:calc(66px + env(safe-area-inset-top,0px));display:none;align-items:center;gap:10px;background:rgba(20,16,34,.86);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;font:700 15px/1 Arial,sans-serif;z-index:25;white-space:nowrap';pill.innerHTML='<span>Watching</span>';const tb=document.createElement('button');tb.textContent='Take over';tb.style.cssText='border:0;border-radius:999px;background:#ffd84a;color:#17151d;font:800 15px/1 Arial,sans-serif;min-height:36px;padding:0 16px;cursor:pointer';pill.append(tb);document.body.appendChild(pill);
- const off=()=>{if(!W.on)return;W.on=0;inp.bot=0;inp.x=inp.y=inp.jump=inp.hold=0;pill.style.display='none'};tb.onclick=()=>off();
- W.start=id=>{W.on=1;W.lv=id;t=qT=bT=uT=sT=det=phT=0;ph='';M_={};pill.style.display='flex';inp.bot=1};W.off=off;
+ const off=()=>{if(!W.on)return;W.on=0;inp.bot=0;inp.x=inp.y=inp.jump=inp.hold=0;pill.style.display='none';document.body.classList.remove('watg')};tb.onclick=()=>off();
+ W.start=id=>{W.on=1;W.lv=id;t=qT=bT=uT=sT=det=phT=0;ph='';M_={};pill.style.display='flex';document.body.classList.add('watg');inp.bot=1};W.off=off;
  const A=(x,z)=>Math.atan2(x-h.p.x,z-h.p.z),dist=(x,z)=>Math.hypot(x-h.p.x,z-h.p.z);
  /* turn a direction in the world into the stick */const push=(dx,dz,k=1)=>{const d=Math.hypot(dx,dz)||1,f=[Math.sin(cyaw),Math.cos(cyaw)];inp.x=-(dx*f[1]-dz*f[0])/d*k;inp.y=(dx*f[0]+dz*f[1])/d*k};
  /* when walking straight at it does not work: flood the floor, stairs and all, a little each frame */
