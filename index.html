@@ -18,6 +18,58 @@
 <main>
 <header class="page-head hero"><div class="hero-text"><div class="eyebrow">Multidisciplinary Marketing &amp; Media</div><h1>Multidisciplinary by Design</h1><p>Whether the room needs a GTM strategy, a story note, or someone who understands how to build momentum and sell an audience on a story, I find my way into the work that needs doing and figure it out. I have a B.S. in Computer Science and a B.S. in Film, I've run product marketing at cybersecurity companies, and I've spent nearly two decades creating content &mdash; 20M+ views across platforms, animation, video essays, and original music, all self-taught and self-produced.</p><p>I used to struggle to pick a lane to describe myself. Now I know that's my strength.</p></div><figure class="portrait"><img src="images/image.jpg" alt="Portrait of Brandon Torio"></figure></header>
 
+<section class="wins" aria-label="Career highlights">
+  <div class="wins-head">
+    <h2>Biggest wins</h2>
+    <div class="wins-nav" hidden>
+      <button type="button" data-dir="-1" aria-label="Previous highlight">&larr;</button>
+      <button type="button" data-dir="1" aria-label="Next highlight">&rarr;</button>
+    </div>
+  </div>
+  <ul class="wins-track" tabindex="0" aria-label="Highlights, scroll sideways for more">
+    <li class="win" aria-label="1 of 4">
+      <img src="images/win-prime-vs-megatron.jpg" alt="Still from Prime VS Megatron, a Transformers stop-motion battle">
+      <div class="win-text">
+        <div class="win-tag">Stop motion</div>
+        <div class="win-stat">2.6M views</div>
+        <h3>Prime VS Megatron</h3>
+        <p>A six-minute Transformers stop-motion battle, made entirely by myself.</p>
+        <a class="textlink" href="https://www.youtube.com/watch?v=wbRJSZyx8uU" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </li>
+    <li class="win" aria-label="2 of 4">
+      <img src="images/win-urbanism.jpg" alt="Brandon Torio on a New York rooftop">
+      <div class="win-text">
+        <div class="win-tag">Urbanism</div>
+        <div class="win-stat">Millions of views</div>
+        <h3>Reels about cities</h3>
+        <p>Multiple Instagram reels on urbanism with millions of views.</p>
+        <a class="textlink" href="numbers.html">See the top reels</a>
+      </div>
+    </li>
+    <li class="win" aria-label="3 of 4">
+      <img src="images/win-synack.jpg" alt="Synack API Security Testing web page" style="object-position:top">
+      <div class="win-text">
+        <div class="win-tag">Product marketing</div>
+        <div class="win-stat">7-figure launch</div>
+        <h3>Synack API pentesting</h3>
+        <p>A cybersecurity product launch I managed front to back, from pricing and positioning to sales enablement and web pages.</p>
+        <a class="textlink" href="marketing-and-product.html">Read the case study</a>
+      </div>
+    </li>
+    <li class="win" aria-label="4 of 4">
+      <img src="images/win-festivals.jpg" alt="Wave Station artwork with five 2026 festival laurels" style="object-position:left">
+      <div class="win-text">
+        <div class="win-tag">Music and film</div>
+        <div class="win-stat">5 official selections</div>
+        <h3>Wave Station on the festival circuit</h3>
+        <p>Selected in 2026 by festivals including the New York City Independent Film Festival and NYLIFF.</p>
+        <a class="textlink" href="wave-station.html">See Wave Station</a>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <section class="wrap">
   <div class="routes">
     <a class="route-card" href="marketing-and-product.html">
@@ -68,5 +120,25 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
+<script>
+(function(){
+  var track=document.querySelector('.wins-track'),nav=document.querySelector('.wins-nav');
+  if(!track||!nav)return;
+  var btns=nav.querySelectorAll('button');
+  nav.hidden=false;
+  function step(){var c=track.children;return c[1].offsetLeft-c[0].offsetLeft;}
+  function update(){
+    btns[0].disabled=track.scrollLeft<8;
+    btns[1].disabled=track.scrollLeft+track.clientWidth>track.scrollWidth-8;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({left:step()*Number(b.dataset.dir),behavior:calm?'auto':'smooth'});
+  });});
+  track.addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  update();
+})();
+</script>
 </body>
 </html>

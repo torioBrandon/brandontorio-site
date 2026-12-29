@@ -57,6 +57,26 @@ strong{color:var(--text)}
 .plain-list li{padding:10px 0;border-top:1px solid var(--line);font-size:1.05rem}
 .plain-list li:last-child{border-bottom:1px solid var(--line)}
 
+/* home: highlights carousel */
+.wins{max-width:1040px;margin:0 auto;padding:32px 24px 24px}
+.wins-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.wins-head h2{margin:0}
+.wins-nav{display:flex;gap:8px}
+.wins-nav[hidden]{display:none}
+.wins-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;transition:border-color .15s}
+.wins-nav button:hover:not(:disabled){border-color:var(--accent)}
+.wins-nav button:disabled{opacity:.35;cursor:default}
+.wins-track{position:relative;list-style:none;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.wins-track::-webkit-scrollbar{display:none}
+.wins-track:focus-visible,.wins-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.win{flex:0 0 min(440px,86%);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.win img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.win-text{padding:22px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.win-tag{font-family:var(--sans);color:var(--muted);font-size:.8rem;margin-bottom:6px}
+.win-stat{font-size:2.1rem;line-height:1.15;color:var(--accent);margin-bottom:12px}
+.win p{font-size:1rem;margin-bottom:18px}
+.win .textlink{font-family:var(--sans);font-size:.9rem;margin-top:auto}
+
 /* case studies */
 .case{border-top:1px solid var(--line);padding:36px 0}
 .case:last-of-type{border-bottom:1px solid var(--line)}
