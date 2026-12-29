@@ -59,7 +59,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 13 | Pickleball | `lvpk.js` |
 | 14 | Brown Brothers | `lvbro.js` |
 | 15 | Game Night | `lvch.js` |
-| 16 | Free Play | `lvfree1-4.js`, `planets.js`, `lvgems.js`, `lvgym.js`, `lvcity.js` |
+| 16 | Free Play | `lvfree1-4.js`, `planets.js`, `lvgems.js`, `lvgym.js`, `lvcity.js`, and `lvfev.js` + `lvfev2.js` for the East Village planet (it copies pieces of level 26, so changes there show up here too) |
 | 17 | American Chaos | `lvbad.js` |
 | 18 | Silly Underhead | `lvund.js` |
 | 19 | ATX Run Guide | `lvatx.js` |
