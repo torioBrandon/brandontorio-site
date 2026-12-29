@@ -378,6 +378,8 @@ r("LX){dome.position.x=cam.position.x;dome.position.z=cam.position.z}clrD();","L
 r("R.render(S,cam);clrR();if(LX&&LX.after)","R.render(S,cam);apR();clrR();if(LX&&LX.after)")
 r("const pose=(c,p,dt)=>{if(TEST","const PPL=new Map(),apT={t:0},apN=()=>apT.t;const pose=(c,p,dt)=>{{const q=PPL.get(c);if(q){q.t=apT.t;q.p=p}else PPL.set(c,{t:typeof apN===\"function\"?apN():0,p})}if(TEST")
 r("if(TEST)window.__g={","if(TEST)window.__g={apD,apR,")
+r(" jump:()=>X(280,0,.16,'triangle',.3,{to:560}),"," rotary:()=>{for(let i=0;i<7;i++)X(1500-i*20,i*.055,.018,'square',.07);H(0,.42,900,.1,{ty:'bandpass',to:500});X(700,.44,.03,'square',.12)},tring:()=>{for(let i=0;i<14;i++){X(i%2?1180:1480,i*.05,.09,'sine',.2);X(i%2?2380:2950,i*.05,.05,'sine',.06)}},jump:()=>X(280,0,.16,'triangle',.3,{to:560}),")
+r("const bandTick=()=>{if(!AC||!cur||","const bandTick=()=>{if(!AC||!cur||!SONG[cur]||")
 import jokes; s=jokes.go(s)
 open('index.html','w').write(s); print(len(s))
 import os; os.makedirs('pub/hd',exist_ok=True); open('pub/hd/free.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Not Club</title></head><body style="background:#120a1c;color:#fff;font:700 18px system-ui;display:grid;place-items:center;height:100vh;margin:0"><a style="color:#ffd84a" href="../index.html">HD is a switch now. Open the game</a><script>try{const s=JSON.parse(localStorage.getItem("skyler1")||"{}");s.hq=1;localStorage.setItem("skyler1",JSON.stringify(s))}catch(e){}location.replace("../index.html")</script></body></html>')
