@@ -69,6 +69,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 31 | Hawaii | `lvhaw1-4` |
 | 32 | Whitley vs. the Non-Believers | `lvnon1.js`, `lvnon2.js`, `nb3.js` |
 | 33 | Boohoo | `lvnim1.js`, `lvnim2.js`, `nm3.js` |
+| 40 | Barton Creek | `lvbc1.js` (the place), `lvbc2.js` (everything you do there), `lvfbc.js` (its planet in Free Play) |
 
 A level is a builder that draws the place and calls `solid(...)` for everything you can bump into, then returns an object the engine calls every frame: `up(dt)` (step), `use()` (the button by your hand), `cam` (own camera), `goal()`, `test()` (state for tests), `end()` (put everything back). HD hooks a level can set: `hdW` wet/water, `hdD` sun direction, `hdE` evening, `hdSp` space, `hdAu` autumn leaves, `hdIn` indoors, `noGrass`, `hdH` things to hide.
 
@@ -119,3 +120,4 @@ After every level change: play it to the end with the Watch player, look at it a
 - Places that are switched off are skipped when positions are updated, so set `visible` before relying on `matrixWorld`.
 - HD: grass is skipped where there is no lawn nearby (levels with `hdGO`), and shadows redraw every other frame once the picture has had to step down.
 - Picture sharpness drops when frames run slow and climbs back when they do not.
+- `jokes.py` adds the second line under titles that have none, at the end of the build. `tri.js` makes rooms solid by what is drawn; `TRL` in it lists the levels that use it.

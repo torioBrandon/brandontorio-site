@@ -13,7 +13,7 @@ c5=open(P+'lvev5c.js').read();a=c5.index("const SBL=");b_=c5.index(",BUS=add(G()
 ev=ev.replace('//M14//',c5[a:b_]+';'+c5[c:d].strip())
 nm=open(P+'lvnim2.js').read();a=nm.index("const NI=(()=>{");b_=nm.index("g.add(NI.r)")
 ev=ev.replace('//NIM//','const n='+nm[a+len("const NI="):b_].strip())
-f1=f1.replace('LEVELS[16]=',open(P+'lvgym.js').read()+ev+'LEVELS[16]=',1)
+f1=f1.replace('LEVELS[16]=',open(P+'lvgym.js').read()+ev+open(P+'lvfbc.js').read()+'LEVELS[16]=',1)
 f3=f3.replace('//EVF//',open(P+'lvfev2.js').read())
 out=f1+f2+f3
 out=out.replace("TSO.has&&TSO.has(s)","TSO.includes(s)").replace("if(o.userData.nofp)return;","if(o===TMPG||TMX.includes(o))return;")
