@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photo | Brandon Torio</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Photography and imagery: action figure photography, album and single art, and corporate imagery.">
 <meta property="og:title" content="Photo | Brandon Torio">
 <meta property="og:description" content="Photography and imagery: action figure photography, album and single art, and corporate imagery.">
@@ -11,19 +12,28 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul><li><a href="index.html">Home</a></li><li><a href="marketing-and-product.html">Marketing &amp; Product</a></li><li><a href="video.html">Video</a></li><li><a href="sparkside.html">Sparkside</a></li><li><a href="music.html">Music</a></li><li><a href="wave-station.html">Wave Station</a></li><li><a class="active" href="photo.html">Photo</a></li><li><a href="misc-projects.html">Misc Projects</a></li><li><a href="numbers.html">Numbers</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li class="has-sub"><a href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
+      <ul class="sub"><li><a href="misc-projects.html">Misc Projects</a></li></ul></li>
+    <li class="has-sub"><a href="video.html">Video</a><button type="button" aria-expanded="false" aria-label="More under Video"></button>
+      <ul class="sub"><li><a href="sparkside.html">SparkSide</a></li></ul></li>
+    <li class="has-sub"><a href="music.html">Music</a><button type="button" aria-expanded="false" aria-label="More under Music"></button>
+      <ul class="sub"><li><a href="wave-station.html">Wave Station</a></li></ul></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
 <main>
 <header class="page-head"><div class="eyebrow">Portfolio</div><h1>Photography and Imagery</h1></header>
 
 <section class="wrap">
   <div class="tiles">
-    <a class="tile" href="photo-action-figures.html"><figure><img loading="lazy" src="images/G5t4VCp5FHFC.jpg" alt="Action figure photography preview"></figure><span>Action Figure Photography</span></a>
-    <a class="tile" href="photo-album-art.html"><figure><img loading="lazy" src="images/LdkvCQkxkkRD.png" alt="Album and single art preview"></figure><span>Album and Single Art</span></a>
-    <a class="tile" href="photo-corporate-imagery.html"><figure><img loading="lazy" src="images/i7618AgfaOeo.png" alt="Corporate imagery preview"></figure><span>Corporate Imagery</span></a>
-    <a class="tile" href="photo-misc.html"><figure><img loading="lazy" src="images/QUoYMbHn80Ms.png" alt="Miscellaneous photography preview"></figure><span>Misc.</span></a>
+    <a class="tile" href="photo-action-figures.html"><figure><img width="776" height="583" loading="lazy" src="images/G5t4VCp5FHFC.jpg" alt="Yoda action figure standing among leaves in a forest"></figure><span>Action Figure Photography</span></a>
+    <a class="tile" href="photo-album-art.html"><figure><img width="1500" height="1500" loading="lazy" src="images/LdkvCQkxkkRD.webp" alt="Cover art: a yellow figure inside a ring of colored dots"></figure><span>Album and Single Art</span></a>
+    <a class="tile" href="photo-corporate-imagery.html"><figure><img width="1200" height="627" loading="lazy" src="images/i7618AgfaOeo.png" alt="&quot;Security in IoT&quot; banner with a vault door on a microchip"></figure><span>Corporate Imagery</span></a>
+    <a class="tile" href="photo-misc.html"><figure><img width="1532" height="1152" loading="lazy" src="images/QUoYMbHn80Ms.webp" alt="Blue and red lights bursting outward on black"></figure><span>Misc.</span></a>
   </div>
 </section>
 
@@ -36,5 +46,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
+<script src="nav.js" defer></script>
 </body>
 </html>

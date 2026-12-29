@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Misc Photography | Brandon Torio</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Miscellaneous photography by Brandon Torio.">
 <meta property="og:title" content="Misc Photography | Brandon Torio">
 <meta property="og:description" content="Miscellaneous photography by Brandon Torio.">
@@ -11,13 +12,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul><li><a href="index.html">Home</a></li><li><a href="marketing-and-product.html">Marketing &amp; Product</a></li><li><a href="video.html">Video</a></li><li><a href="sparkside.html">Sparkside</a></li><li><a href="music.html">Music</a></li><li><a href="wave-station.html">Wave Station</a></li><li><a class="active" href="photo.html">Photo</a></li><li><a href="misc-projects.html">Misc Projects</a></li><li><a href="numbers.html">Numbers</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li class="has-sub"><a href="marketing-and-product.html">Marketing &amp; Product</a><button type="button" aria-expanded="false" aria-label="More under Marketing &amp; Product"></button>
+      <ul class="sub"><li><a href="misc-projects.html">Misc Projects</a></li></ul></li>
+    <li class="has-sub"><a href="video.html">Video</a><button type="button" aria-expanded="false" aria-label="More under Video"></button>
+      <ul class="sub"><li><a href="sparkside.html">SparkSide</a></li></ul></li>
+    <li class="has-sub"><a href="music.html">Music</a><button type="button" aria-expanded="false" aria-label="More under Music"></button>
+      <ul class="sub"><li><a href="wave-station.html">Wave Station</a></li></ul></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
 <main>
 <header class="page-head"><div class="eyebrow">Photo</div><h1>Misc.</h1></header>
-<section class="wrap"><div class="gallery"><figure><img loading="lazy" src="images/QUoYMbHn80Ms.png" alt="Photograph 1"></figure><figure><img loading="lazy" src="images/u_3bIJSxbhHU.png" alt="Photograph 2"></figure><figure><img loading="lazy" src="images/NSIzx4FOEBE8.png" alt="Photograph 3"></figure><figure><img loading="lazy" src="images/00LB6xFFz6_E.jpg" alt="Photograph 4"></figure><figure><img loading="lazy" src="images/VWFmdH9qFgR0.jpg" alt="Photograph 5"></figure><figure><img loading="lazy" src="images/ERQ_s9bqD2HA.jpg" alt="Photograph 6"></figure><figure><img loading="lazy" src="images/qPhszgxPxu8o.jpg" alt="Photograph 7"></figure><figure><img loading="lazy" src="images/fCoVHEs-Q9co.png" alt="Photograph 8"></figure></div><p class="small-note"><a class="textlink" href="photo.html">&larr; Back to Photo</a></p></section>
+<section class="wrap"><div class="gallery"><figure><img width="1532" height="1152" loading="lazy" src="images/QUoYMbHn80Ms.webp" alt="Blue and red lights bursting outward on black"></figure><figure><img width="1600" height="1203" loading="lazy" src="images/u_3bIJSxbhHU.webp" alt="Digital image of an exploding star"></figure><figure><img width="1600" height="1203" loading="lazy" src="images/NSIzx4FOEBE8.webp" alt="Digital image of a planet over a purple field"></figure><figure><img width="1600" height="826" loading="lazy" src="images/00LB6xFFz6_E.jpg" alt="Drummer blurred in motion behind a drum kit"></figure><figure><img width="1600" height="1203" loading="lazy" src="images/VWFmdH9qFgR0.webp" alt="Guitarist singing on stage with a sunburst guitar"></figure><figure><img width="1200" height="711" loading="lazy" src="images/ERQ_s9bqD2HA.jpg" alt="Guitarist and singer performing under blue light"></figure><figure><img width="800" height="823" loading="lazy" src="images/qPhszgxPxu8o.jpg" alt="Shirtless guitarist reaching up under red and green light"></figure><figure><img width="1600" height="1230" loading="lazy" src="images/fCoVHEs-Q9co.webp" alt="Mossy forest floor in morning sun"></figure></div><p class="small-note"><a class="textlink" href="photo.html">&larr; Back to Photo</a></p></section>
 </main>
 <footer>
   <div class="footer-links">
@@ -27,5 +37,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
+<script src="nav.js" defer></script>
 </body>
 </html>

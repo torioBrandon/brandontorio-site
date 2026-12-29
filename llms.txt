@@ -1,0 +1,21 @@
+# Brandon Torio
+
+> Brandon Torio is a product marketer, product manager, animator and musician in New York City. He has degrees in Computer Science and Radio-Television-Film from the University of Texas at Austin, and his videos have 26M+ views across YouTube, Instagram and Facebook (counted December 29, 2026).
+
+Brandon Torio is the person. SparkSide and Wave Station are his projects.
+
+- SparkSide: his Transformers stop-motion, video essay and toy channel, on YouTube since 2007. "Prime VS Megatron - The Battle for Cybertron" has 2.6M views.
+- Wave Station: his independent rock and alternative music project. The album "Running Out of Time" came out in 2025.
+- Product work: co-led RunSybil Continuous Coverage from concept to its October 2026 launch, and led go-to-market for Synack API pentesting, a 7-figure launch.
+- Urbanism: Instagram reels about cities at @b_torio, with millions of views.
+
+## Pages
+
+- [Home](https://toriobrandon.github.io/brandontorio-site/): overview and selected work
+- [Marketing & Product](https://toriobrandon.github.io/brandontorio-site/marketing-and-product.html): case studies from RunSybil, Synack and Silicon Labs
+- [Video](https://toriobrandon.github.io/brandontorio-site/video.html): corporate, educational and film work
+- [SparkSide](https://toriobrandon.github.io/brandontorio-site/sparkside.html): stop-motion animation, essays and action figure photography
+- [Music](https://toriobrandon.github.io/brandontorio-site/music.html): production, covers, remixes and scoring
+- [Wave Station](https://toriobrandon.github.io/brandontorio-site/wave-station.html): original music project
+- [Misc Projects](https://toriobrandon.github.io/brandontorio-site/misc-projects.html): neuroscience research and game interface work
+- [Contact](https://toriobrandon.github.io/brandontorio-site/contact.html): contact form, all profiles and view counts
