@@ -4,16 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Misc Projects | Brandon Torio</title>
-<meta name="description" content="Side projects: a cognitive neuroscience data exercise with Brainiak and a Unity tutorial interface for the Environ game.">
+<meta name="description" content="Side projects by Brandon Torio: fMRI analysis with BrainIAK at UT Austin and the tutorial interface for the game Environ.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://brandontorio.com/misc-projects.html">
 <meta property="og:title" content="Misc Projects | Brandon Torio">
-<meta property="og:description" content="Side projects: a cognitive neuroscience data exercise with Brainiak and a Unity tutorial interface for the Environ game.">
+<meta property="og:description" content="Side projects by Brandon Torio: fMRI analysis with BrainIAK at UT Austin and the tutorial interface for the game Environ.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<meta property="og:url" content="https://brandontorio.com/misc-projects.html">
+<meta property="og:image" content="https://brandontorio.com/images/og-brandon-torio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Brandon Torio</a>
-  <ul><li><a href="index.html">Home</a></li><li><a href="marketing-and-product.html">Marketing &amp; Product</a></li><li><a href="video.html">Video</a></li><li><a href="sparkside.html">Sparkside</a></li><li><a href="music.html">Music</a></li><li><a href="wave-station.html">Wave Station</a></li><li><a href="photo.html">Photo</a></li><li><a class="active" href="misc-projects.html">Misc Projects</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="marketing-and-product.html">Marketing &amp; Product</a></li>
+    <li><a href="sparkside.html">SparkSide</a></li>
+    <li class="has-sub"><a href="music.html">Music</a><button type="button" aria-expanded="false" aria-label="More under Music"></button>
+      <ul class="sub"><li><a href="wave-station.html">Wave Station</a></li></ul></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
 <main>
 <header class="page-head"><div class="eyebrow">Side projects</div><h1>Misc Project Highlights</h1><p>Projects that don't fit neatly into video, photo, or marketing.</p></header>
@@ -27,7 +41,7 @@
       <li>Learned NumPy, denoised data, and read and interpreted voxel-wise fMRI data</li>
       <li>Made videos explaining lab members' research &mdash; one won first place at the Texas Student Research Showdown (<a class="textlink" href="https://thedailytexan.com/2021/04/04/earworm-virtual-reality-projects-win-top-prizes-at-2021-texas-research-showdown/" target="_blank" rel="noopener">read about it</a>)</li>
     </ul>
-    <div class="gallery gallery-3"><figure><img loading="lazy" src="images/wVo6c_fH0hhA.png" alt="Brainiak project 1"></figure><figure><img loading="lazy" src="images/6xl-B33kamRE.png" alt="Brainiak project 2"></figure><figure><img loading="lazy" src="images/mSp_xTySiBK4.png" alt="Brainiak project 3"></figure></div>
+    <div class="gallery cols-3 wide"><figure><img width="726" height="436" loading="lazy" src="images/wVo6c_fH0hhA.png" alt="Python functions comparing LSS and LSA methods for fMRI analysis"></figure><figure><img width="1492" height="838" loading="lazy" src="images/6xl-B33kamRE.webp" alt="BrainIAK, the Brain Imaging Analysis Kit, home page"></figure><figure><img width="812" height="432" loading="lazy" src="images/mSp_xTySiBK4.png" alt="Heat map of simulated fMRI activity by voxel over time"></figure></div>
   </article>
 
   <article class="case">
@@ -37,7 +51,7 @@
       <li>Built the interface in Unity 3D using the provided creative design</li>
       <li>Wrote JavaScript to control its behavior as players progressed</li>
     </ul>
-    <figure><img loading="lazy" src="images/0CLKRp3o6JTy.png" alt="Environ tutorial interface"></figure>
+    <figure><img width="1600" height="1000" loading="lazy" src="images/0CLKRp3o6JTy.webp" alt="Environ game screen showing a globe with a water scarcity alert"></figure>
   </article>
 </section>
 
@@ -50,5 +64,6 @@
   </div>
   <p>&copy; Brandon Torio</p>
 </footer>
+<script src="nav.js?v=6" defer></script>
 </body>
 </html>
