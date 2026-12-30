@@ -95,7 +95,7 @@ for q in(3,2,1):pass
 def up(t,a):
     return t.replace("'Level %d complete'"%a,"'Level %d complete'"%(a+1))
 LH=up(LH,2);L2=up(L2,3);L3=up(L3,4);L4=up(L4,5)
-r("/* ===== menus ===== */",L+open('kids2.js').read()+open('fight.js').read()+LS+LH+L2+open('lvhw.js').read()+open('lvdbz.js').read()+open('lvx.js').read()+''.join(open(f).read() for f in('lvcity.js','lvbad.js','trik.js','lvbob.js','lvvivek.js','lvmeat.js','lvpets.js','lvwyr.js','lvatx.js','lvsome.js','lvduel.js','lvhyd.js','lvnan.js','lvpk.js','lvbro.js','lvch.js','cast2.js','cast3.js','lvund.js','planets.js','hd.js','lvfree.js','lvb2m.js','lvb2.js') if os.path.exists(f))+"/*@LIFE@*/\n/* ===== menus ===== */")
+r("/* ===== menus ===== */",L+open('kids2.js').read()+open('fight.js').read()+LS+LH+L2+open('lvhw.js').read()+open('lvdbz.js').read()+open('lvx.js').read()+''.join(open(f).read() for f in('lvcity.js','lvbad.js','trik.js','lvbob.js','lvvivek.js','lvwyd.js','lvmeat.js','lvpets.js','lvwyr.js','lvatx.js','lvsome.js','lvduel.js','lvhyd.js','lvnan.js','lvpk.js','lvbro.js','lvch.js','cast2.js','cast3.js','lvund.js','planets.js','hd.js','lvfree.js','lvb2m.js','lvb2.js') if os.path.exists(f))+"/*@LIFE@*/\n/* ===== menus ===== */")
 r("/* ---- to the card ---- */",open('shrine.js').read()+"/* ---- to the card ---- */")
 i=s.index("const MT={};for(const k in BT){"); j=s.index("\n",i); ln=s[i:j]
 ln=ln.replace("const MT={};for(const k in BT){","const MT={},flush=par=>{for(const k in BT){").replace("const m=new T.MeshLambertMaterial(","const m=MT[k]||new T.MeshLambertMaterial(").replace("S.add(q)}","par.add(q)}};flush(S);")
@@ -388,6 +388,7 @@ _n=s.count("cam(dt){const pt=innerHeight>innerWidth,z=nowIn;"); print('turning c
 s=s.replace("cam(dt){const pt=innerHeight>innerWidth,z=nowIn;","turn:()=>nowIn&&!cut,cam(dt){const pt=innerHeight>innerWidth,z=nowIn;")
 r("lookT+=dt;if(lookT>1.4&&!busy&&!inp.bot)","lookT+=dt;TURN.up(dt,LX&&LX.turn&&LX.turn());if(lookT>1.4&&!busy&&!inp.bot)")
 r("window.__g={","window.__g={TURN,get lookT(){return lookT},")
+import part; s=part.go(s)
 import jokes; s=jokes.go(s)
 open('index.html','w').write(s); print(len(s))
 import os; os.makedirs('pub/hd',exist_ok=True); open('pub/hd/free.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Not Club</title></head><body style="background:#120a1c;color:#fff;font:700 18px system-ui;display:grid;place-items:center;height:100vh;margin:0"><a style="color:#ffd84a" href="../index.html">HD is a switch now. Open the game</a><script>try{const s=JSON.parse(localStorage.getItem("skyler1")||"{}");s.hq=1;localStorage.setItem("skyler1",JSON.stringify(s))}catch(e){}location.replace("../index.html")</script></body></html>')

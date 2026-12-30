@@ -75,6 +75,10 @@ A level is a builder that draws the place and calls `solid(...)` for everything 
 
 Anything that takes over the controls must have a way out. Add `quit()` to the level: it returns `['Leave', fn]` while something is going on and nothing otherwise. The engine shows it as the white button beside Menu, and Escape does the same.
 
+Nobody is ever stuck in a forced part either. `part.py` (runs near the end of `build.py`) adds two things to each story: `part()` returns what "Skip this part" does right now, and `film()` says there is only something to watch, which gets run through quickly to its end. The menu opens at any moment, even in a cutscene or a conversation, holds the game still, and offers "Skip this part". The same button shows by itself after 30 seconds in one part. A new stage in a story needs a line in `part.py`. Puzzle games are left out.
+
+Would You Rather: `lvwyd.js` is the engine for all four. Each side is a list of beats that take turns, something good and then the catch. The other side is always one press away and lands on a good part that has not been heard yet. Golf and driving are optional and can be left at any time.
+
 Worlds you left give their graphics memory back after a few seconds (`trimW` in `build.py`, the last two are kept). They load again by themselves if you return, so do not keep your own copies of a world's shapes.
 
 The Puzzles bookcase: The Five Temples lives in `pub/temples/` and opens inside the game. The others are links in `PUZ` in `shelf.js`.

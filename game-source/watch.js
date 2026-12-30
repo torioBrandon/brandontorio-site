@@ -22,6 +22,7 @@ const WATCH=(()=>{const W={on:0,hold:0},R_=Math.random;let t=0,qT=0,bT=0,uT=0,sT
  W.up=dt=>{if(!W.on)return;W.dt=dt;inp.bot=1;
   if(mode==='menu'){W.hold+=dt;return}W.hold=0;/* read the post */if(mode==='mail'){W.ml=(W.ml||0)+dt;if(W.ml>4.5){W.ml=0;W.mc=(W.mc||0)+1;if($('mF').disabled||W.mc>2){W.mc=0;W.noMail=W.t||0;closeMail()}else $('mF').click()}return}if(mode!=='play')return;t+=dt;uT-=dt;
   /* read every line at reading speed */if(Q){const k=full+spk;if(k!==qk){qk=k;qT=0}qT+=dt;inp.x=inp.y=0;if(!full||qT>1.1+full.length*.05){qT=0;if(typ<full.length)nextLine();nextLine()}return}
+  if(W.B[LV]&&W.B[LV].wy)W.B[LV].wy(dt);
   if(btns_()&&!(W.B[LV]&&W.B[LV].both&&!busy)){inp.x=inp.y=0;return}if(busy){inp.x=inp.y=0;return}
   h.hp=H.hearts;if(LX&&LX.F&&LX.F.hp<LX.F.max*.35)LX.F.hp=LX.F.max;inp.jump=0;inp.hold=0;
   const s=T_(),p=s.ph||'';if(p!==ph){ph=p;phT=0;M_={}}phT+=dt;W.t=t;W.pt=phT;W.m=M_;

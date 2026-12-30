@@ -26,4 +26,39 @@ mk:w=>{const g=w.grp,X={},keep=hk;X.lock=1;h.p.set(0,.1,0);h.v.set(0,0,0);MEAT.r
  h5:{t:'Every dog on Earth knows where you are.',cam:[[0,9,36],[0,5,0],52],set(gr,s){s.h=s.add(meatHouse());MEAT.rot.value=.2;s.D=Array.from({length:16},(_,i)=>{const c=['#c98a4a','#f4ecd8','#3a2a22','#d8b48a'][i%4],m=melt([[BALL,c,0,1.5,0,0,0,0,.8,.75,1.4],[BALL,c,0,2.5,1.4,0,0,0,.75],[BALL,'#fff6e8',0,2.3,2,0,0,0,.36,.3,.4],[BL2,'#17151d',0,2.42,2.4,0,0,0,.13],[BL2,'#17151d',.28,2.75,2,0,0,0,.09],[BL2,'#17151d',-.28,2.75,2,0,0,0,.09],[BALL,c,.7,2.6,1.2,0,0,.4,.2,.5,.3],[BALL,c,-.7,2.6,1.2,0,0,-.4,.2,.5,.3],[BL2,'#e8848a',0,2,2.3,.4,0,0,.13,.05,.3],...[[-.4,.8],[.4,.8],[-.4,-.8],[.4,-.8]].map(([x,z])=>[CYL,c,x,.5,z,0,0,0,.2,1.1,.2]),[CYL,c,0,2.2,-1.5,-.8,0,0,.13,1.3,.13]],TOON,1);const a=i/16*TAU;s.add(m,Math.cos(a)*44,0,Math.sin(a)*44+6);m.a=a;return m});sfx('bark')},up(dt,t,s){s.D.forEach((m,i)=>{const r=Math.max(13+(i%3)*2.4,44-t*13),x=Math.cos(m.a)*r*1.05,z=Math.sin(m.a)*r*.9+2;m.position.set(x,Math.abs(Math.sin(t*9+i))*1,z);m.rotation.y=Math.atan2(-x,-z)});if(Math.random()<dt*2.4)sfx('bark',.5)},b:[['Next','h6']]},
  h6:{t:'24 hours. You are free. You smell like this forever.',cam:[[-4,6,22],[0,4,0],46],set(gr,s){s.h=s.add(meatHouse(),16,0,-14);s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,-3,0,4);s.F=s.add(flies(26,3.4,8),-3,0,4);sfx('win')},up(dt,t,s){s.F.up(t);s.me.up(dt,{cheer:t<3,shrug:t>=3});if(Math.random()<dt*8)SMK.add(-3+(Math.random()-.5)*2,3,4,0,4,0,1.3,[.55,.68,.25],0)},b:[['See the meat cars','c1'],['I have decided','end']]},
  end:{t:'So. Which one?',cam:[[0,13,46],[0,6,0],50],set(gr,s){P.ask.set(gr,s);const pick=(n)=>{sfx('win');s.say(n?'You picked the house. See you in 24 hours.':'You picked the cars. Here comes another one.');s.p=n+1;SV.wm=1;save();s.btns([['Ask me again','ask'],['The End',()=>{menuUp()}]])};s.btns([['The cars',()=>pick(0)],['The house',()=>pick(1)]])},up(dt,t,s){P.ask.up(dt,t,s);if(s.p===1)s.c.scale.setScalar(1.5+Math.sin(t*6)*.1);if(s.p===2)s.h.scale.setScalar(.82+Math.sin(t*6)*.05)}}};
- const BK=storyBook(X,g,P,{env:day});Object.defineProperties(X,Object.getOwnPropertyDescriptors({song:'book',cast:{},line:()=>'',goal:()=>null,use:()=>null,run:()=>0,always(dt){BK.up(dt)},tick(){},test:()=>({ph:BK.cur}),go:k=>BK.go(k),pages:()=>Object.keys(P),end(){BK.end();CNT.remove();MEAT.rot.value=0;busy=0;setHero(keep)}}));BK.go('ask');playSong('book');return X}};
+ /* the good parts, which is how they get you */
+ const pals=(s,L)=>s.F=L.map(([x,z],i)=>{const m=guy({shirt:['#e8a02a','#4fb87a','#8a5ad0','#d86aa0','#2fa8a0'][i%5]});s.add(m.r,x,0,z);return m});
+ P.cF={cam:[[0,9,30],[0,3,0],52],set(gr,s){hood(s);s.c=s.add(meatCar(),-60,0,-2);pals(s,[[-12,9],[-4,10],[4,9],[12,10]]);s.F.forEach(m=>m.r.rotation.y=Math.PI);sfx('dash')},up(dt,t,s){s.c.position.x+=62*dt;if(s.c.position.x>66){s.c.position.x=-66;sfx('dash',.6)}SMK.add(s.c.position.x-5,1.4,-2+(Math.random()-.5)*2,-6,2,0,.7,[1,.95,.9],0);const a=s.c.position.x;s.F.forEach(m=>{const d=a-m.r.position.x;m.r.rotation.y=Math.PI-cl(d*.05,-1.2,1.2);m.up(dt,{cheer:Math.abs(d)<22})})}};
+ P.cE={cam:[[9,9,19],[0,2.4,0],48],set(gr,s){hood(s);s.c=s.add(meatCar());s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,7.4,0,3);s.me.r.rotation.y=-1.9;pals(s,[[-8,4],[-3,6],[3,6]]);s.F.forEach((m,i)=>m.r.rotation.y=2.4+i*.4);s.k=0},up(dt,t,s){s.me.up(dt,{cheer:t%2.4<1.2,hold:t%2.4>=1.2});s.F.forEach((m,i)=>m.up(dt,{cheer:(t+i*.5)%2<1,hold:(t+i*.5)%2>=1}));if((s.k-=dt)<0){s.k=.35;sfx('splat',.25);burst((Math.random()-.5)*9,2.4,2,6,'#c9454a',8)}}};
+ P.cG={cam:[[0,15,40],[0,3,-4],52],set(gr,s){hood(s);s.I=inst(s,12);for(let i=0;i<12;i++)s.I.put(i,-55+(i%6)*22,0,i<6?-13:13,i<6?0:3.14);pals(s,[[-22,6],[-13,7],[-4,6],[5,7],[14,6],[23,7]]);s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,0,0,13)},up(dt,t,s){s.me.up(dt,{hold:1});s.F.forEach((m,i)=>m.up(dt,{cheer:(t+i*.3)%2.2<1.5}))}};
+ P.c6a={...P.c6,set(gr,s){P.c6.set(gr,s);s.n=58},up(dt,t,s){P.c6.up(dt,t+5.6,s);s.sea.material.color.set(0x3f8fc4);MEAT.rot.value=0}};
+ P.c7a={...P.c7,set(gr,s){P.c7.set(gr,s);for(let i=0;i<40;i++)s.I.put(i,0,-400,0,0)},up(dt,t,s){s.me.up(dt,{cheer:t%3<2})}};
+ P.hS={cam:[[3,8,13],[0,4,-7],48],set(gr,s){room(s);s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,0,0,-7.4);s.me.r.rotation.y=Math.PI;s.k=0},up(dt,t,s){s.me.up(dt,{hold:1});s.me.head.rotation.x=Math.sin(t*9)*.25;if((s.k-=dt)<0){s.k=.4;sfx('splat',.3);burst(0,4.2,-9,7,'#c9454a',8)}}};
+ P.h4b={...P.h4,set(gr,s){P.h4.set(gr,s);s.btns([]);s.me.r.position.set(0,0,8)},up(dt,t,s){P.h4.up(dt,t,s)}};
+ P.hD={cam:[[0,8,26],[0,3,2],48],set(gr,s){hood(s);s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,0,0,3);s.D=[['#c98a4a',-6,5,1.6],['#f4ecd8',6,5,-1.6],['#3a2a22',-3.4,9,2.6],['#d8b48a',4,9,-2.6]].map(([c,x,z,a])=>{const d=dogM(c);s.add(d,x,0,z);d.rotation.y=a;return d});sfx('bark')},up(dt,t,s){s.me.up(dt,{cheer:1});s.D.forEach((d,i)=>{d.up(t+i,{wag:1});d.position.y=Math.abs(Math.sin(t*6+i*1.7))*.8});if(Math.random()<dt)sfx('bark',.3)}};
+ P.h6a={cam:[[-4,6,22],[0,4,0],46],set(gr,s){s.h=s.add(meatHouse(),16,0,-14);s.me=guy({shirt:'#4a8ad8'});s.add(s.me.r,-3,0,4);sfx('win')},up(dt,t,s){s.me.up(dt,{cheer:t%3<2})}};
+ const BK=wyrBook(X,g,P,{k:'wm',up(s,p,t){if(p===0)s.c.scale.setScalar(1.5+Math.sin(t*6)*.1);if(p===1)s.h.scale.setScalar(.82+Math.sin(t*6)*.05)},S:[
+  {n:'The meat Bugattis',q:'A new meat Bugatti every single day',c:'#9c261c',w:'You picked the cars. Here comes another one.',b:[
+   ['c1',1,'You get a new Bugatti every single day. It is fully functional.','You would get a free Bugatti every single day.'],
+   ['c2',-1,'It is made of meat. Look around.'],
+   ['cF',1,'It is the fastest thing on your street, and it smells like a barbecue.','It is the fastest thing on your street.'],
+   ['c3',-1,'They keep coming. Every. Single. Day.'],
+   ['cE',1,'You never buy groceries again. Dinner is in the driveway.','You would never buy groceries again.'],
+   ['c4',-1,'Also, the meat rots.'],
+   ['cG',1,'You can give them away. The whole street loves you.','The whole street would love you.'],
+   ['c5',-1,'The government would like a word.'],
+   ['c6a',1,'So you dump them in the ocean. Problem solved.','You could always dump them in the ocean.',1],
+   ['c6',-1,'Now the ocean is soup.'],
+   ['c7a',1,'So you move to New York. Nobody there even has a car.','You could always move to New York.',1],
+   ['c7',-1,'You would not last a day.']]},
+  {n:'The meat house',q:'24 hours in a house made of meat',c:'#1f4c96',w:'You picked the house. See you in 24 hours.',b:[
+   ['h1',1,'24 hours in a house made of meat. Then you are done forever.','It is only 24 hours. Then you are done forever.'],
+   ['h2',-1,'Everything inside is meat too. Look around.'],
+   ['hS',1,'You never get hungry. You can eat the walls.','You could eat the walls.'],
+   ['h3',-1,'The meat gets replaced every 3 days. This is not one of those days.'],
+   ['h4',1,'The house teleports to wherever you go on vacation.','The house goes on vacation with you.'],
+   ['h4b',-1,'You still have to stay in it.'],
+   ['hD',1,'Every dog you meet is in love with you.','Every dog you meet would be in love with you.'],
+   ['h5',-1,'Every dog on Earth knows where you are.'],
+   ['h6a',1,'24 hours. You are free.','When it is over, it is over.',1],
+   ['h6',-1,'You smell like this forever.']]}]},{env:day});Object.defineProperties(X,Object.getOwnPropertyDescriptors({song:'book',cast:{},line:()=>'',goal:()=>null,use:()=>null,run:()=>0,always(dt){BK.up(dt)},tick(){},test:()=>({ph:BK.cur}),go:k=>BK.go(k),pages:()=>Object.keys(P),end(){BK.end();CNT.remove();MEAT.rot.value=0;busy=0;setHero(keep)}}));BK.go('ask');playSong('book');return X}};
