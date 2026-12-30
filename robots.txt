@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toriobrandon.github.io/brandontorio-site/sitemap.xml
+Sitemap: https://brandontorio.com/sitemap.xml

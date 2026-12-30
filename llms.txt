@@ -11,10 +11,10 @@ Brandon Torio is the person. SparkSide and Wave Station are his projects.
 
 ## Pages
 
-- [Home](https://toriobrandon.github.io/brandontorio-site/): overview and selected work
-- [Marketing & Product](https://toriobrandon.github.io/brandontorio-site/marketing-and-product.html): case studies from RunSybil, Synack and Silicon Labs
-- [Video](https://toriobrandon.github.io/brandontorio-site/video.html): corporate, educational and film work
-- [SparkSide](https://toriobrandon.github.io/brandontorio-site/sparkside.html): stop-motion animation, essays and action figure photography
-- [Music](https://toriobrandon.github.io/brandontorio-site/music.html): production, covers, remixes and scoring
-- [Wave Station](https://toriobrandon.github.io/brandontorio-site/wave-station.html): original music project
-- [Contact](https://toriobrandon.github.io/brandontorio-site/contact.html): contact form, all profiles and view counts
+- [Home](https://brandontorio.com/): overview and selected work
+- [Marketing & Product](https://brandontorio.com/marketing-and-product.html): case studies from RunSybil, Synack and Silicon Labs
+- [Video](https://brandontorio.com/video.html): corporate, educational and film work
+- [SparkSide](https://brandontorio.com/sparkside.html): stop-motion animation, essays and action figure photography
+- [Music](https://brandontorio.com/music.html): production, covers, remixes and scoring
+- [Wave Station](https://brandontorio.com/wave-station.html): original music project
+- [Contact](https://brandontorio.com/contact.html): contact form, all profiles and view counts
