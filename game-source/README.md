@@ -121,3 +121,14 @@ After every level change: play it to the end with the Watch player, look at it a
 - HD: grass is skipped where there is no lawn nearby (levels with `hdGO`), and shadows redraw every other frame once the picture has had to step down.
 - Picture sharpness drops when frames run slow and climbs back when they do not.
 - `jokes.py` adds the second line under titles that have none, at the end of the build. `tri.js` makes rooms solid by what is drawn; `TRL` in it lists the levels that use it.
+
+## Bringing in newer houses
+
+Brandon's House and Nanny's House are drawn in his Family Houses project. When they improve there, bring the improvement here with the scripts in `house-import/` (they expect the current `poco.html`, `nanny.html` and the baked daylight picture next to them; paths are at the top of each script).
+
+1. `mk26.py` turns `poco.html` into `house18.js`. It leaves out toy-sized gameplay, puzzle pieces, hidden rooms and Christmas, and re-applies what people-sized players need (wider foyer opening, clear stair landing, the patio table by the pool for the cannonball contest, extra solid furniture).
+2. `nx26.py`, `nb26.py`, `mkn26.py`, in that order, turn `nanny.html` into `nanny.js`, light included. The garden stays the one this game already had.
+
+`house18.js` is used by Brandon's House (past and present), Game Night's way in and Free Play. `nanny.js` is used by Nanny's House and Free Play. After an import, let Watch play all of them to the end.
+
+`turn.js` is the indoor camera that turns corners while you hold forward. A level switches it on with `turn:()=>true`.

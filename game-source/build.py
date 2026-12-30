@@ -382,6 +382,12 @@ r(" jump:()=>X(280,0,.16,'triangle',.3,{to:560}),"," rotary:()=>{for(let i=0;i<7
 r("const bandTick=()=>{if(!AC||!cur||","const bandTick=()=>{if(!AC||!cur||!SONG[cur]||")
 r("</style>","#ban{box-sizing:border-box;padding-left:14px!important;padding-right:14px!important;text-wrap:balance}#how,#bar{transition:opacity .15s}@media(max-height:520px){#ban{top:17%!important}body.fplay #ban{top:33%!important}body.banon #how,body.banon #bar{opacity:0!important}}</style>")
 r("const draw=dt=>{if(mode==='shelf')","const draw=dt=>{{const o=$('ban').classList.contains('on');if(o!==draw.bo)document.body.classList.toggle('banon',draw.bo=o)}if(mode==='shelf')")
+# ---- what Family Houses taught this one: indoors, holding forward is enough
+r("\nconst step=dt=>{if(LX&&LX.ts>0)","\n"+open('turn.js').read()+"const step=dt=>{if(LX&&LX.ts>0)")
+_n=s.count("cam(dt){const pt=innerHeight>innerWidth,z=nowIn;"); print('turning camera in',_n); assert _n==2
+s=s.replace("cam(dt){const pt=innerHeight>innerWidth,z=nowIn;","turn:()=>nowIn&&!cut,cam(dt){const pt=innerHeight>innerWidth,z=nowIn;")
+r("lookT+=dt;if(lookT>1.4&&!busy&&!inp.bot)","lookT+=dt;TURN.up(dt,LX&&LX.turn&&LX.turn());if(lookT>1.4&&!busy&&!inp.bot)")
+r("window.__g={","window.__g={TURN,get lookT(){return lookT},")
 import jokes; s=jokes.go(s)
 open('index.html','w').write(s); print(len(s))
 import os; os.makedirs('pub/hd',exist_ok=True); open('pub/hd/free.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Not Club</title></head><body style="background:#120a1c;color:#fff;font:700 18px system-ui;display:grid;place-items:center;height:100vh;margin:0"><a style="color:#ffd84a" href="../index.html">HD is a switch now. Open the game</a><script>try{const s=JSON.parse(localStorage.getItem("skyler1")||"{}");s.hq=1;localStorage.setItem("skyler1",JSON.stringify(s))}catch(e){}location.replace("../index.html")</script></body></html>')
