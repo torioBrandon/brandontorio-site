@@ -11,7 +11,7 @@ const bcrk=w=>{const g=w.grp,X={W:w},own=[],DOM=[],R_=Math.random,pk=L=>L[R_()*L
  const lab=(a,b,c)=>{for(const[i,t]of[['bJ',a],['bF',b],['bS',c]]){const e=$(i);if(t)e.textContent=t;e.style.display=t?'':'none'}};
  /* ================= people ================= */
  Object.assign(WHO,{bme:['Brandon','#8fb8ff'],bcri:['Cristian','#ff9a8a'],bjos:['Jose','#ffd84a'],bosv:['Osvaldo','#ff9a5a'],bjus:['Justin','#8fd0f0'],bwhi:['Whitley','#ff9ec4'],bcor:['Corey','#a8d89a'],btah:['Taha','#c0a0ff'],bbet:['Beth','#8fce6a']});
- w.cst=w.cst||{};const cst=(o,k)=>{const n=o+k;let c=w.cst[n];if(!c){c=w.cst[n]=(BCW[o][k]||BCW.home[k])();if(!c.sh)c.sh=mkSh(1.6);if(o==='home'&&!PIC['b'+k])try{facePic('b'+k,c)}catch(e){}}S.add(c.r);S.add(c.sh);if(!own.includes(c.r))own.push(c.r,c.sh);return c};
+ w.cst=w.cst||{};const cst=(o,k)=>{const n=o+k;let c=w.cst[n];if(!c){c=w.cst[n]=(BCW[o][k]||BCW.home[k])();if(!c.sh)c.sh=mkSh(1.6);if(o==='home')facePicL('b'+k,c);}S.add(c.r);S.add(c.sh);if(!own.includes(c.r))own.push(c.r,c.sh);return c};
  const NM=['me','cri','jos','osv','jus','whi','cor','tah','bet'],FR=NM.slice(1),A={};for(const k of NM)A[k]={k,p:V3(),yaw:0,spd:0,o:{},on:1,c:null,ch:0,ln:0};const ALL=NM.map(k=>A[k]);
  const dress=o=>{for(const a of ALL){if(a.c)a.c.r.visible=a.c.sh.visible=false;a.o={};a.ch=a.spd=a.hop=a.fix=a.pit=a.ns=0;a.go=null;a.c=cst(o,a.k);a.on=1;a.c.b.rotation.set(0,0,0);a.c.b.position.set(0,0,0)}};
  const put=(k,x,y,z,yaw=0,o={})=>{const a=A[k];a.p.set(x,y,z);a.yaw=yaw;a.y0=yaw;a.o=o;a.ns=o.sit||o.down?1:0;a.go=null;a.spd=0;return a};
