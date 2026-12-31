@@ -302,7 +302,7 @@ r("if(hp===6||hp===3)ban(hp===6?'He is wobbling!':'Almost!',hp===6?","if(hp===4|
 r("HUD()}R.render(S,cam);","HUD()}if(LX){dome.position.x=cam.position.x;dome.position.z=cam.position.z}R.render(S,cam);")
 None;r("if(typeof t==='object')t=t[hk];","if(typeof t==='object')t=t[hk]||t[BKK(hk)]||t.wither;")
 r("const setHero=k=>{hk=k;H=HERO[k];C=HM[k];SV.hero=k;","const setHero=k=>{if(C&&HM[k]!==C&&!Object.keys(HM).some(q=>HM[q]===C)){C.r.visible=false;if(C.sh)C.sh.visible=false}hk=k;H=HERO[k];C=HM[k];if(Object.prototype.propertyIsEnumerable.call(HERO,k))SV.hero=k;C.r.visible=true;")
-r("_v.project(cam);if(_v.z>1||Math.abs(_v.x)>1.05)","BND(_v).project(cam);if(_v.z>1||Math.abs(_v.x)>1.05)")
+r("_v.project(cam);if(_v.z>1||Math.abs(_v.x)>1.05)","BND(_v);const fa_=BNB[3]>.5&&(_v.x-BNA[0])**2+(_v.z-BNA[1])**2>4900;_v.project(cam);if(fa_||_v.z>1||Math.abs(_v.x)>1.05)")
 r('for(const s of near(p.x,p.z)){if(s.ramp?!s.sd:','for(const s of near(p.x,p.z)){if(s.thru)continue;if(s.ramp?!s.sd:');r('if(s.ramp||s.y0<oy+3.6||s.y0>h.p.y+5)continue;','if(s.ramp||s.thru||s.y0<oy+3.6||s.y0>h.p.y+5)continue;')
 r('<div id="tr"><button id="bM"','<div id="tr"><button id="bX" hidden>✕ <span>Leave</span></button><button id="bM"')
 r("</style>","#tr #bX{width:auto!important;min-width:44px;padding:0 14px 0 12px!important;border-radius:22px!important;font-size:15px!important;font-weight:800;background:#fff!important;color:#1b1230!important;white-space:nowrap}#tr #bX[hidden]{display:none}#tr #bX::before{display:none!important}</style>",1)
