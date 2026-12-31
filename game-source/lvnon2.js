@@ -4,7 +4,7 @@ const nonb=w=>{const g=w.grp,X={W:w},own=[],DOM=[],R_=Math.random,pk=L=>L[R_()*L
  const lab=(a,b,c)=>{for(const[i,t]of[['bJ',a],['bF',b],['bS',c]]){const e=$(i);if(t)e.textContent=t;e.style.display=t?'':'none'}};
  /* ================= who ================= */
  const HN={whit:'Whitley',abr:'Brandon',ata:'Taha'},HE_=['whit','abr','ata'],NB=['gus','dol','pil','wen'];let me='whit',B1='abr',B2='ata';
- w.cst=w.cst||{};const cst=k=>{let c=w.cst[k];if(!c){c=w.cst[k]=MKA[k]();if(!c.sh)c.sh=mkSh(1.6);if(!PIC[k])try{facePic(k,c)}catch(e){}}S.add(c.r);S.add(c.sh);if(!own.includes(c.r))own.push(c.r,c.sh);return c};
+ w.cst=w.cst||{};const cst=k=>{let c=w.cst[k];if(!c){c=w.cst[k]=MKA[k]();if(!c.sh)c.sh=mkSh(1.6);facePicL(k,c);}S.add(c.r);S.add(c.sh);if(!own.includes(c.r))own.push(c.r,c.sh);return c};
  const A={};for(const k of[...HE_,...NB]){A[k]={k,c:cst(k),p:V3(),yaw:0,spd:0,o:{},on:1,ch:0,hop:0,tilt:0}}const ALL=Object.values(A);
  const face=(a,x,z,dt,k=6)=>{a.yaw+=aw(Math.atan2(x-a.p.x,z-a.p.z)-a.yaw)*Math.min(1,dt*k)};
  const showA=dt=>{for(const a of ALL){const c=a.c,v=a.on&&a.k!==me&&Math.hypot(a.p.x-cam.position.x,a.p.z-cam.position.z)>5;c.r.visible=!!v;c.sh.visible=!!v&&!a.ns;if(!v)continue;c.r.position.set(a.p.x,a.p.y+.04+a.hop,a.p.z);c.r.rotation.order='YXZ';c.r.rotation.set(a.pit||0,a.yaw,a.tilt);c.r.scale.setScalar(c.sz||1);if(a.ch>0)a.ch-=dt;a.act=Math.max(0,(a.act||0)-dt);pose(c,{spd:a.spd,cheer:a.ch>0,act:a.act>0?1:0,talk:spk===a.k||a.tk>0,...a.o},dt);a.tk=Math.max(0,(a.tk||0)-dt);if(a.snz>0){a.snz-=dt;const u=1-a.snz/.7;c.head.rotation.x=u<.55?-.55*u/.55:.7*(1-(u-.55)/.45)}if(a.lol>0){a.lol-=dt;c.r.position.y+=Math.abs(Math.sin(time*13+a.p.x))*.22;c.head.rotation.x=-.32+Math.sin(time*13)*.1}c.sh.position.set(a.p.x,a.p.y+.14,a.p.z)}};

@@ -49,6 +49,21 @@ for f in glob.glob(D+'/**/*.html',recursive=True):
     if '/four/' in f or '/nine/' in f: s=s.replace('</body>',SHELF+'</body>')
     wr(f,s)
     assert not re.search(r'(?:src|href)="https?://',s),f
+# every level has its own address: play/eastvillage opens The East Village, and so does play/east-village. they are not linked from anywhere
+NM=dict(re.findall(r"LEVELS\[(\d+)\]=\{[^}]{0,40}?n:'([^']+)'",rd(D+'/index.html'))); assert len(NM)>=30,len(NM)
+GO={}
+def link(name,to):
+    n=re.sub(r'^the ','',name.lower()).replace('\u2019','').replace("'",'')
+    for s in {re.sub(r'[^a-z0-9]+','',n),re.sub(r'[^a-z0-9]+','-',n).strip('-')}:
+        assert s not in GO,(s,name); GO[s]=to
+for i,n in NM.items():
+    if i!='1': link(n,'../index.html#'+re.sub(r'[^a-z0-9]+','-',re.sub(r'^the ','',n.lower()).replace('\u2019','')).strip('-'))
+link('The Treacherous Skyler','../index.html#treacherous-skyler')
+for n,p in (('The Not Farm','farm'),('Not Club Online','old'),('The Five Temples','temples'),('Ten Past Four','four'),('Ten Past Nine','nine')): link(n,'../'+p+'/index.html')
+for s,to in GO.items():
+    assert not os.path.exists(D+'/'+s),s
+    wr(f'{D}/{s}/index.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><meta name="theme-color" content="#1b1230"><title>The Not Club</title><style>body{{margin:0;background:#1b1230}}a{{color:#fff}}</style><script>location.replace("{to}")</script></head><body><noscript><a href="{to}">Play</a></noscript></body></html>')
+print(len(GO),'level addresses:',' '.join(sorted(GO)))
 wr(D+'/manifest.webmanifest',json.dumps({'name':'The Not Club','short_name':'The Not Club','id':'./','start_url':'./index.html','scope':'./','display':'fullscreen','display_override':['fullscreen','standalone'],'orientation':'any','background_color':'#1b1230','theme_color':'#1b1230','icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]}))
 wr(D+'/offline.js',rd('offline.js'))
 for f in glob.glob('icon-*.png'): shutil.copy(f,D)
@@ -56,6 +71,9 @@ F={}
 for r,_,fs in os.walk(D):
     for f in fs:
         p=os.path.join(r,f); F[os.path.relpath(p,D)]=hashlib.sha256(open(p,'rb').read()).hexdigest()[:12]
-wr(D+'/sw.js','const FILES='+json.dumps(dict(sorted(F.items())))+';\n'+rd('sw_body.js'))
+# the game itself first, then small things, then the big side games
+Z={f:os.path.getsize(D+'/'+f) for f in F}; FIRST=['index.html','lib/three128.min.js','offline.js','nanny.js','boohoo.mp3']
+O=FIRST+sorted((f for f in F if f not in FIRST),key=lambda f:(Z[f]>20000,f))
+wr(D+'/sw.js','const FILES='+json.dumps({f:F[f] for f in O})+',SIZES='+json.dumps({f:Z[f] for f in O},separators=(',',':'))+';\n'+rd('sw_body.js'))
 wr(D+'/.nojekyll','')
 print(len(F),'files',round(sum(os.path.getsize(D+'/'+f) for f in F)/1e6,1),'MB')

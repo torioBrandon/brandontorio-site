@@ -136,3 +136,11 @@ Brandon's House and Nanny's House are drawn in his Family Houses project. When t
 `house18.js` is used by Brandon's House (past and present), Game Night's way in and Free Play. `nanny.js` is used by Nanny's House and Free Play. After an import, let Watch play all of them to the end.
 
 `turn.js` is the indoor camera that turns corners while you hold forward. A level switches it on with `turn:()=>true`.
+
+## Links, updates and offline (the website copy)
+
+- Every level has its own address, made by `app/mkapp.py` from the level names: `play/eastvillage` and `play/east-village` both open The East Village. A new level gets one by itself. They are noindex and not linked from the site.
+- New versions put themselves in. `offline.js` reloads the page only if nobody has touched it yet; otherwise the new version is there next time. There is no message to tap.
+- The first visit waits 4 seconds, then saves every file in `play/`. "Ready to play offline" means all of it, and the menu says so too. Each file is checked against its hash before it is kept.
+- The puzzle games on the shelf that live on claude.ai (`PUZ`) still need a connection.
+- Portraits are drawn when something first shows one, or one at a time while you play (`picL`, `facePicL`). Use `facePicL` for a new character, not `facePic`.
