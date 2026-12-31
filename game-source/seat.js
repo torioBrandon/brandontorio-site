@@ -20,7 +20,7 @@ const SEATS=(()=>{const M=new WeakMap(),v=new T.Vector3(),bx=new T.Box3(),bb=new
  /* x,y,z: the hips. H: where the underside of the legs is now */
  const find=(x,z,H,yw,k,L)=>{const f=[Math.sin(yw),Math.cos(yw)],A=near_(x,H,z,4.6,3,6);let ox=0,oz=0;const at=(e,s=0)=>col(A,x+ox+f[0]*e+f[1]*s+.013,z+oz+f[1]*e-f[0]*s+.017);
   /* the seat is close to where they are: first right under them, then a little around, and only then a long way up or down */let t=null;const O=[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3],[.6,0],[.9,0],[-.6,0],[0,.6],[0,-.6],[1.2,0]];
-  for(const[lo,up]of[[.6,.95],[.6,1.45],[1.75,.95]]){for(const[e,s]of O){t=top_(at(e*k,s*k),H,lo*k,Math.max(up*k,up*.9),.7*k);if(t!==null){const g=e?e+Math.sign(e)*.15:0,r=s?s+Math.sign(s)*.15:0;ox=(f[0]*g+f[1]*r)*k;oz=(f[1]*g-f[0]*r)*k;break}}if(t!==null)break}if(t===null)return null;
+  for(const[lo,up]of[[.6,.95],[.6,1.45],[1.2,.95]]){for(const[e,s]of O){t=top_(at(e*k,s*k),H,lo*k,Math.max(up*k,up*.9),.7*k);if(t!==null){const g=e?e+Math.sign(e)*.15:0,r=s?s+Math.sign(s)*.15:0;ox=(f[0]*g+f[1]*r)*k;oz=(f[1]*g-f[0]*r)*k;break}}if(t!==null)break}if(t===null)return null;
   const t0=t,rise=(a,b)=>{let q=t0;for(let e=a;e<=b;e+=.15)for(const s of[-.3,0,.3]){const v=top_(at(e,s*k),t0,.02,.5*k,.7*k);if(v!==null&&v>q)q=v}return q};
   /* the front edge */let e=0;for(;e<4;e+=.1)if(top_(at(e),t0,.45,.5,.3)===null)break;
   const wide=()=>[1,1.8].every(e=>[-1.1,1.1].every(s=>top_(at(e*k,s*k),t0,.5,.5,.3)!==null));let flat=e-L+.34*k>1.6*k?1:0;if(flat&&e<3.3*k&&!wide())flat=2;let m=flat===1||flat===2?0:Math.max(0,e-L+.34*k);const blk=o=>at(o).some(q=>q[1]>=0&&q[0]>t0+1.1*k&&q[0]<t0+5*k);
