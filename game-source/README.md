@@ -177,3 +177,16 @@ Five things and it is the next day (`nextDay` in `lvev3.js`): new list, and you 
 - `groupT` in `lvmix.js` puts people around you wherever you land. `leafS` makes leaves solid where your body is.
 - Nothing knocks over the Squad of Trickiness. The vehicle flies instead (`v.flp` in `lvfree2.js`).
 - The roach is the size of a real roach. Only the mosquito is giant.
+
+## Phones run out of room
+
+Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `slim` in `kids.js` keeps colors and directions in bytes once a place is built, `house18.js` throws away what the house was built from, small pictures are half size on phones (`PHN`), and anything at the side of a long run is made when you get close. Do not keep big plain arrays after a level is built.
+
+## Other rules that live in one place
+
+- `faceP` in `build.py`: what somebody says is never drawn over a face. Do not place bubbles by hand.
+- `sides.js`: what is at the side of long runs (Run Club, Race Day, Hawaii, ATX). `sideRow(group, path, width, list, options)`.
+- Live Life: if furniture is in the way on every side, people climb over it (`path_` in `lflife3.js`).
+- Would You Rather: after six pages a speed round shows both sides fast (`rap` in `lvwyd.js`).
+- Pickleball: he plays every point a different way (`PLN_` in `lvpk.js`).
+- `zone` in the Hawaii and Whitley files lights the rooms from the floor up, so ceilings are not dark. Ceilings are only drawn from below.
