@@ -35,7 +35,7 @@ i=s.index("/* ---- 2010 play structure"); j=s.index("/* ---- fitness bars on gra
 s=s[:i]+open('play.js').read()+s[j:]
 r("at(PG[0],0,PG[1],.08,()=>p=W(x,y,z))","at(PG[0],0,PG[1],PA,()=>p=W(x,y,z))")
 r("const SP=[pgAt(0,5.2,-19.8),pgAt(0,6.6,-13),pgAt(0,6,0),pgAt(0,6.6,13),pgAt(0,8.8,20),pgAt(0,3.6,34),pgAt(-14,2.4,13),pgAt(9.2,10.4,0),pgAt(9.2,10.4,-6),pgAt(30,2,20),pgAt(-34,2,30),","const SP=[pgAt(2.5,3.8,19),pgAt(2.8,4.8,8),pgAt(2.5,5.2,-.5),pgAt(2.5,5,-9),pgAt(13,7.2,5.5),pgAt(13,2.6,19),pgAt(-13,10,-8.6),pgAt(-23,4.6,-7.6),pgAt(-5.7,10.2,-8),pgAt(-5.2,10.2,6.5),pgAt(-11.5,4.6,5.8),pgAt(22,2,-4),pgAt(-26,2,2),")
-r("const OB=pgAt(-58,.42,20.2);","const OB=pgAt(-44.5,.42,18);"); r("OP.yaw=Math.PI/2+.08;","OP.yaw=Math.PI/2+PA;",2)
+r("const OB=pgAt(-58,.42,20.2);","const OB=pgAt(-44.5,.42,18);"); r("OP.yaw=Math.PI/2+.08;","OP.yaw=-Math.PI/2+PA;",2)
 r("const TOWER=()=>[pgAt(0,0,-34),pgAt(0,3.2,-20),pgAt(0,4.6,-13),pgAt(0,3.8,0),pgAt(0,4.6,13),pgAt(0,6.8,20)]","const TOWER=()=>[pgAt(-13,0,15),pgAt(-11.5,1.3,10.4),pgAt(-11.5,2.6,5.8),pgAt(-13,3.8,1),pgAt(-13.4,5,-3.2),pgAt(-13.4,6.5,-5)]")
 r("{p:V3(...pgAt(0,9,20)),via:TOWER()},{p:V3(-70","{p:V3(...pgAt(-13,10.2,-8.6)),via:TOWER()},{p:V3(-70")
 r("{p:V3(...pgAt(9.25,10.6,0)),via:[pgAt(14,0,16),pgAt(15,0,0)]},{p:V3(...pgAt(0,9.2,20)),via:TOWER()}","{p:V3(...pgAt(-5.2,10.4,6.5)),via:[pgAt(2.5,0,32),pgAt(2.6,2.8,9)]},{p:V3(...pgAt(-13,10.4,-8.6)),via:TOWER()}")
