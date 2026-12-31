@@ -213,4 +213,24 @@ footer p{color:var(--muted);font-size:.85rem;margin:12px auto 0;max-width:none}
 .song .listen{margin:0}
 .listen a{font-family:var(--sans);font-size:.8rem;line-height:1;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:11px 14px}
 .listen a:hover,.listen a:focus-visible{border-color:var(--accent);color:var(--accent)}
-@media(max-width:700px){.songs{grid-template-columns:minmax(0,1fr)}}
+.songs.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.feature-song{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:center;margin:20px 0 40px}
+.feature-song .embed{margin:0}
+.feature-song h3{margin:0 0 6px}
+@media(max-width:860px){.songs.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.songs,.songs.three,.feature-song{grid-template-columns:minmax(0,1fr)}.feature-song{gap:16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reels{position:relative;flex:none;border-bottom:1px solid var(--line)}
+.reels-track{position:relative;list-style:none;margin:0;display:flex;gap:8px;padding:12px;height:250px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:12px;scrollbar-width:none}
+.reels-track::-webkit-scrollbar{display:none}
+.reels-track:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.reels-track li{position:relative;flex:none;height:100%;aspect-ratio:9/16;margin:0;border-radius:6px;overflow:hidden;scroll-snap-align:start}
+.reels-track img{display:block;width:100%;height:100%;aspect-ratio:auto;border:0}
+.reels-track li>span{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;font:700 .85rem/1.2 var(--sans);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.reels-track li>span:before{content:"";display:inline-block;margin-right:5px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.reels-nav button{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);cursor:pointer}
+.reels-nav button:first-child{left:6px}
+.reels-nav button:last-child{right:6px}
+.reels-nav button:disabled{display:none}
+.reels-nav button:hover,.reels-nav button:focus-visible{border-color:var(--accent)}
+@media(pointer:coarse){.reels-nav{display:none}}
