@@ -168,3 +168,12 @@ Five things and it is the next day (`nextDay` in `lvev3.js`): new list, and you 
 - Before every publish run both checks on the built page. They play each level by themselves:
   - `node tests/walk.js URL 100 24 2 12 31 ...` lists people, you, or the camera going through something drawn, and people standing inside furniture.
   - `node tests/seats.js URL OUTDIR 100 24 2 31 ...` takes a before and after picture of every seat somebody uses. Look at them.
+
+## Free Play: getting up high, run clubs, coming back
+
+- `CRS` / `course_` in `lvmix.js`: twelve platform courses in the empty areas, six kinds. The top throws you across the planet. `tests` note: each step must be reachable with a double jump, and no step may hang right over the last one.
+- The run club board (`RCL`, `rcGo`, `rcT` in `lvgems.js`) replaced the trip to Lady Bird Lake. Nothing on the Things to do list may send you out of Free Play.
+- A book opens a story. `window.__fpR` remembers where you were, and `fpB_` in `build.py` keeps "Back to Free Play" on the screen.
+- `groupT` in `lvmix.js` puts people around you wherever you land. `leafS` makes leaves solid where your body is.
+- Nothing knocks over the Squad of Trickiness. The vehicle flies instead (`v.flp` in `lvfree2.js`).
+- The roach is the size of a real roach. Only the mosquito is giant.
