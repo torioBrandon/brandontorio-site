@@ -156,6 +156,8 @@ Brandon's House and Nanny's House are drawn in his Family Houses project. When t
 
 `tri.js` knows every wall. `camSeek` finds a seat with nothing in the way, `seeMe` keeps the lens on your side of the wall, `lensOff` hides flying things in front of it, and leaves dissolve near it.
 
+Nanny's House keeps its ceilings on and the camera stays under them. It is drawn bigger than the model: `NK` in `lvnan.js` is the size in its own game, `NKF` the size in Free Play, where it has to fit between the roads (`FPD` in `lvfree1.js`).
+
 ## East Village days
 
 Five things and it is the next day (`nextDay` in `lvev3.js`): new list, and you wake up on a random sidewalk.

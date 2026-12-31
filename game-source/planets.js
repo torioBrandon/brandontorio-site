@@ -10,7 +10,7 @@ const BND=p=>{if(BNB[3]<.5)return p;p.x=BNA[0]+wdx(p.x-BNA[0]);p.z=BNA[1]+wdz(p.
 const PLN=[
  {n:'Downtown',c:[0,0],D:184,R:165,to:[0,.3,14],g:[0,150],sea:'#3f9fd8',sh:'#f2dfa8'},
  {n:'Brandon’s House',k:'house',c:[-268,-14],D:106,R:165,to:[-190,.2,-62],g:[-1.55,120],sea:'#5fb06a',sh:'#a8d27a'},
- {n:'Nanny’s House',k:'nanny',c:[246,-11],D:112,R:165,to:[212,1,-86],g:[1.45,130],sea:'#58a86a',sh:'#b4d884'},
+ {n:'Nanny’s House',k:'nanny',c:[251,-14],D:118,R:165,to:[215,1.2,-104],g:[1.45,130],sea:'#58a86a',sh:'#b4d884'},
  {n:'Lakewood',k:'lake',c:[-6,-372],D:206,R:165,to:[30,.2,-296],g:[3.05,190],sea:'#2f8f8a',sh:'#d8c48a'},
  {n:'Harwood',k:'hjh',c:[0,372],D:206,R:165,to:[39,.2,300],g:[.1,210],sea:'#c98a4a',sh:'#e8c88a'},
  {n:'Zoe’s Apartment',c:[-245,-216],D:78,R:165,to:[-206,.2,-215],g:[-2.35,240],sea:'#e87fae',sh:'#ffd2e4'},
