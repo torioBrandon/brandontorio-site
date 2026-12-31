@@ -59,7 +59,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 13 | Pickleball | `lvpk.js` |
 | 14 | Brown Brothers | `lvbro.js` |
 | 15 | Game Night | `lvch.js` |
-| 16 | Free Play | `lvfree1-4.js`, `planets.js`, `lvgems.js`, `lvgym.js`, `lvcity.js`, and `lvfev.js` + `lvfev2.js` for the East Village planet (it copies pieces of level 26, so changes there show up here too) |
+| 16 | Free Play | `lvfree1-4.js`, `lvmix.js`, `planets.js`, `lvgems.js`, `lvgym.js`, `lvcity.js`, and `lvfev.js` + `lvfev2.js` for the East Village part (it copies pieces of level 26, so changes there show up here too) |
 | 17 | American Chaos | `lvbad.js` |
 | 18 | Silly Underhead | `lvund.js` |
 | 19 | ATX Run Guide | `lvatx.js` |
@@ -69,7 +69,7 @@ Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `l
 | 31 | Hawaii | `lvhaw1-4` |
 | 32 | Whitley vs. the Non-Believers | `lvnon1.js`, `lvnon2.js`, `nb3.js` |
 | 33 | Boohoo | `lvnim1.js`, `lvnim2.js`, `nm3.js` |
-| 40 | Barton Creek | `lvbc1.js` (the place), `lvbc2.js` (everything you do there), `lvfbc.js` (its planet in Free Play) |
+| 40 | Barton Creek | `lvbc1.js` (the place), `lvbc2.js` (everything you do there), `lvfbc.js` (its part of Free Play) |
 
 A level is a builder that draws the place and calls `solid(...)` for everything you can bump into, then returns an object the engine calls every frame: `up(dt)` (step), `use()` (the button by your hand), `cam` (own camera), `goal()`, `test()` (state for tests), `end()` (put everything back). HD hooks a level can set: `hdW` wet/water, `hdD` sun direction, `hdE` evening, `hdSp` space, `hdAu` autumn leaves, `hdIn` indoors, `noGrass`, `hdH` things to hide.
 
@@ -144,3 +144,18 @@ Brandon's House and Nanny's House are drawn in his Family Houses project. When t
 - The first visit waits 4 seconds, then saves every file in `play/`. "Ready to play offline" means all of it, and the menu says so too. Each file is checked against its hash before it is kept.
 - The puzzle games on the shelf that live on claude.ai (`PUZ`) still need a connection.
 - Portraits are drawn when something first shows one, or one at a time while you play (`picL`, `facePicL`). Use `facePicL` for a new character, not `facePic`.
+
+## Free Play is one planet
+
+- The map is one rectangle (`WXA..WXB`, `WZA..WZB` in `planets.js`) that repeats in both directions. The shader wraps every point around the player and bends it over a ball, and `BND` does the same in code. Use `wdx()` / `wdz()` for any distance between two things, never plain subtraction.
+- `PLN` is the list of places on it. They are only names and landing spots now, there is nothing between them.
+- `lvmix.js` has what is only drawn when the lens can see it (`culAdd`, `ownC`), the run-ins between characters from different stories (`SPT` where, `SCR` what they say), the odd things standing around, and the traffic (`road_`).
+- When something is hidden set `visible` to `false`, never `0`. Three.js still draws `0`.
+
+## Cameras in the houses
+
+`tri.js` knows every wall. `camSeek` finds a seat with nothing in the way, `seeMe` keeps the lens on your side of the wall, `lensOff` hides flying things in front of it, and leaves dissolve near it.
+
+## East Village days
+
+Five things and it is the next day (`nextDay` in `lvev3.js`): new list, and you wake up on a random sidewalk.
