@@ -53,13 +53,29 @@
       </div>
     </li>
     <li class="win" aria-label="2 of 5">
-      <img width="1050" height="656" src="images/win-urbanism.jpg" alt="Brandon Torio on a New York rooftop">
+      <div class="reels">
+        <ul class="reels-track" tabindex="0" aria-label="Urbanism reels with play counts, scroll sideways for more">
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DhdlUGcCSM5.webp" alt="Reel cover: Brandon by a train window, captioned God I love public transit"><span>439K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DgIuglIh2-0.webp" alt="Reel cover: Brandon in a parking lot, captioned US cafes and shopping centers suck because of one reason"><span>436K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DfDo_cIizim.webp" alt="Reel cover: Night selfie in a park, about hanging out in parks"><span>306K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DczN18IBphB.webp" alt="Reel cover: Brandon in the Meatpacking District, about imagining a walkable city"><span>223K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-Df2vlQMhdfY.webp" alt="Reel cover: Leafy sidewalk with a bike share rack, about zoning"><span>171K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DfLUeFwCgL2.webp" alt="Reel cover: Night selfie on a busy street, Halloween in New York"><span>147K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-Dg9lgqSCRv0.webp" alt="Reel cover: Full parking lot at sunset, about car-centric Hawaii"><span>113K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-Dfqt8C_Re8f.webp" alt="Reel cover: Blurry night selfie, about quiet density"><span>95K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-Df5OKeFiyZx.webp" alt="Reel cover: Central Park lawn under a long caption"><span>94K<span class="sr"> plays</span></span></li>
+          <li><img width="405" height="720" loading="lazy" src="images/reel-DgiJo3vCPyt.webp" alt="Reel cover: Brandon in glasses and a hoodie, captioned mandatory boat ownership"><span>70K<span class="sr"> plays</span></span></li>
+        </ul>
+        <div class="reels-nav" hidden>
+          <button type="button" data-dir="-1" aria-label="Previous reels">&larr;</button>
+          <button type="button" data-dir="1" aria-label="More reels">&rarr;</button>
+        </div>
+      </div>
       <div class="win-text">
         <div class="win-tag">Urbanism</div>
-        <div class="win-stat">Millions of views</div>
+        <div class="win-stat">2M+ views</div>
         <h3>Reels about cities</h3>
-        <p>Multiple Instagram reels on urbanism with millions of views.</p>
-        <a class="textlink" href="https://www.instagram.com/b_torio/" target="_blank" rel="noopener">See my reels</a>
+        <p>Ten Instagram reels on transit, walkability, and car dependency, all from the last four months of 2026.</p>
       </div>
     </li>
     <li class="win" aria-label="3 of 5">
@@ -152,22 +168,25 @@
 </footer>
 <script>
 (function(){
-  var track=document.querySelector('.wins-track'),nav=document.querySelector('.wins-nav');
-  if(!track||!nav)return;
-  var btns=nav.querySelectorAll('button');
-  nav.hidden=false;
-  function step(){var c=track.children;return c[1].offsetLeft-c[0].offsetLeft;}
-  function update(){
-    btns[0].disabled=track.scrollLeft<8;
-    btns[1].disabled=track.scrollLeft+track.clientWidth>track.scrollWidth-8;
+  function carousel(track,nav,count){
+    if(!track||!nav)return;
+    var btns=nav.querySelectorAll('button');
+    nav.hidden=false;
+    function step(){var c=track.children;return (c[1].offsetLeft-c[0].offsetLeft)*count;}
+    function update(){
+      btns[0].disabled=track.scrollLeft<8;
+      btns[1].disabled=track.scrollLeft+track.clientWidth>track.scrollWidth-8;
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({left:step()*Number(b.dataset.dir),behavior:calm?'auto':'smooth'});
+    });});
+    track.addEventListener('scroll',update,{passive:true});
+    addEventListener('resize',update);
+    update();
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollBy({left:step()*Number(b.dataset.dir),behavior:calm?'auto':'smooth'});
-  });});
-  track.addEventListener('scroll',update,{passive:true});
-  addEventListener('resize',update);
-  update();
+  carousel(document.querySelector('.wins-track'),document.querySelector('.wins-nav'),1);
+  carousel(document.querySelector('.reels-track'),document.querySelector('.reels-nav'),2);
 })();
 </script>
 <script src="nav.js?v=6" defer></script>
