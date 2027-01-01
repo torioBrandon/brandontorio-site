@@ -210,3 +210,12 @@ Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `
 - Escape, or a tap beside a panel, closes what is on top (`topX` in `lvh.js`). It finds the closing button by `aria-label="Close"`, `aria-label="Not now"` or `data-esc`, so every panel needs one. With nothing open, Escape leaves the task (`quit()`), and after that it is the menu.
 - The bookshelf from the pause menu keeps your story behind it, and Back goes back to it.
 - `tests/whoq.py` goes through every picker, `tests/escq.py` opens panels and closes them, and `tests/cri.py` lets the game play itself as one person and writes down every moment with no way out.
+
+## The arena (`lvarena.js`)
+
+Three things in Free Play that are not anybody's power: the snow cone for the snake (three pieces, and the syrup picks the weather), the button with legs, and the valve that floods the town.
+
+- The button is an ordinary person in `N` with the key `q_btn`, so every power that works on people works on it. Being hit, hooked or grabbed counts as being pressed.
+- `wetF(x, y, z)` is the water including the flood. `wetAt` is only the water that is always there; use that one to choose where to put things.
+- Anything moved around in `own` is hidden when it is far away. Set `userData.nc = 1` on things that have to be seen from far.
+- `tests/arall.py` has every character do all three on foot, with the keys, and takes pictures. Run it after changing any of this, or after adding a character.

@@ -402,5 +402,8 @@ r("</style>",".bub.sd:after{display:none}.white #ban small{color:#3a2a5e;text-sh
 r("const b=BU.find(b=>b.c===c)||","const b=BU.find(b=>b.c===c)||BU.find(b=>b.t>0&&b.c&&c&&b.c.r&&b.c.r===c.r)||")
 r("s.y0>=p.y+ht)","s.y0>=p.y+(s.tl?TL_:ht))");r("if(s.ramp||s.thru||s.y0<oy+3.6||s.y0>h.p.y+5)continue;","const H5=s.tl?TL_:5;if(s.ramp||s.thru||s.y0<oy+H5*.72||s.y0>h.p.y+H5)continue;");r("Math.min(h.p.y,s.y0-5)","Math.min(h.p.y,s.y0-H5)")
 r('</style>',open('pk.css').read()+'</style>')
+r("const k=Math.min(1,dt*(h.gr?(mg>.05?9:11)","const k=Math.min(1,dt*(h.gr?(LX&&LX.slp?LX.slp:mg>.05?9:11)")
+r("C.sh.scale.set(q,1,q);C.sh.visible=true","if(LX&&LX.shS)q*=LX.shS();C.sh.scale.set(q,1,q);C.sh.visible=true")
+r("const q=cl(1.8-(h.p.y-C.sh.position.y)*.03,.8,1.8)","let q=cl(1.8-(h.p.y-C.sh.position.y)*.03,.8,1.8)")
 open('index.html','w').write(s); print(len(s))
 import os; os.makedirs('pub/hd',exist_ok=True); open('pub/hd/free.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Not Club</title></head><body style="background:#120a1c;color:#fff;font:700 18px system-ui;display:grid;place-items:center;height:100vh;margin:0"><a style="color:#ffd84a" href="../index.html">HD is a switch now. Open the game</a><script>try{const s=JSON.parse(localStorage.getItem("skyler1")||"{}");s.hq=1;localStorage.setItem("skyler1",JSON.stringify(s))}catch(e){}location.replace("../index.html")</script></body></html>')
