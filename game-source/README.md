@@ -200,3 +200,4 @@ Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `
 - The town hall is only in Captain Bob's own city.
 - New sounds are in `newsfx.txt`. A sound name that is not in the table is silent and does not complain.
 - `tests/mtx.py`: every character's hit and power in every part of the planet (`MODE=area`) and against everybody else (`MODE=who`).
+- `tests/seat2.py` presses every button that sits you down and takes pictures; `tests/boom.py` is the first minute of a level, whole screen, as somebody who has never played.
