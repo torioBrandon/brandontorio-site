@@ -38,7 +38,7 @@ def go(s):
     r("const duo=()=>{ph='duo'","const fell=()=>{"+body+"};const duo=()=>{ph='duo'")
     # the house: getting up, stopping the game, leaving the pizza alone, leaving the meteors
     r("const nx=()=>{if(sl>1){eat([A,B_]","const nx=()=>{if(ph!=='pizza2')return;if(sl>1){eat([A,B_]")
-    r("quit(){if(sit||X.pk||X.blk||busy)return null;","quit(){if(X.pk||X.blk||busy)return null;if(fight)return['Stop playing',quitG];if(sit)return null;if(ph==='sit')return['Get up',upS,cN()<4&&me_.id==='couch'?0:1];if(ph==='pizza2'&&!(duel&&duel.st==='done'))return['Leave it',()=>{duel=null;ph='';X.lock=0;playSong('field');freeP(A);freeP(B_);sl=8;SL.forEach(m=>m.visible=true)}];if(ph==='meteor'&&MT&&!MT.done)return['Leave',()=>{MT.done=1.61;MT.out=1;X.lock=0;dayTo=X.d0;playSong('field')}];")
+    r("quit(){if(sit||X.pk||X.blk||busy)return null;","quit(){if(X.pk||X.blk||busy)return null;if(fight)return['Stop playing',quitG];if(sit)return null;if(ph==='sit')return['Get up',upS,cN()<4&&me_.id==='couch'?0:1];if(ph==='pizza2'&&!(duel&&duel.st==='done'))return['Leave',()=>{duel=null;ph='';X.lock=0;playSong('field');freeP(A);freeP(B_);sl=8;SL.forEach(m=>m.visible=true)}];if(ph==='meteor'&&MT&&!MT.done)return['Leave',()=>{MT.done=1.61;MT.out=1;X.lock=0;dayTo=X.d0;playSong('field')}];")
     r("if(q.done>3){MT=null;","if(q.done>3){const q_=q.pet;MT=null;"); r("need_('u',40);done_('pogi');return}","if(q_>0||q.big){need_('u',40);done_('pogi')}return}")
     r("test:()=>({ph,hp:F.hp,b:[B.hp|0,B.st,B.a]})",DU+"test:()=>({ph,hp:F.hp,b:[B.hp|0,B.st,B.a]})")
     for n,t in P.items(): s=ins(n,t,s)

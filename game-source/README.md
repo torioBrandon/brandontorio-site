@@ -202,3 +202,11 @@ Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `
 - `tests/mtx.py`: every character's hit and power in every part of the planet (`MODE=area`) and against everybody else (`MODE=who`).
 - `tests/seat2.py` presses every button that sits you down and takes pictures; `tests/boom.py` is the first minute of a level, whole screen, as somebody who has never played.
 - `tests/pwr.py` mashes every player's power and hit in nine awkward places, in a car, and while switching; `tests/allp.py` takes a picture of every player's power (WHAT=pow) or hit (WHAT=hit); `tests/dashq.py` is for the ones who dash.
+
+## Picking somebody, and getting out of things
+
+- There is one picker: `pickWho(title, list, done, {cur, x, low})` in `lvh.js`, styled by `pk.css`. Do not draw another one. The title is always "Who are you?".
+- A story with a choice gives the pause menu `X.who = {L: () => list, cur: () => key, be: key => ...}`. The menu then shows "Be somebody else". To start a story over as somebody: `pkAgain(level, key)`, and read it at the start with `pkTake(level)`.
+- Escape, or a tap beside a panel, closes what is on top (`topX` in `lvh.js`). It finds the closing button by `aria-label="Close"`, `aria-label="Not now"` or `data-esc`, so every panel needs one. With nothing open, Escape leaves the task (`quit()`), and after that it is the menu.
+- The bookshelf from the pause menu keeps your story behind it, and Back goes back to it.
+- `tests/whoq.py` goes through every picker, `tests/escq.py` opens panels and closes them, and `tests/cri.py` lets the game play itself as one person and writes down every moment with no way out.
