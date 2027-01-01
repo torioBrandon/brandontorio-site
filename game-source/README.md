@@ -201,3 +201,4 @@ Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `
 - New sounds are in `newsfx.txt`. A sound name that is not in the table is silent and does not complain.
 - `tests/mtx.py`: every character's hit and power in every part of the planet (`MODE=area`) and against everybody else (`MODE=who`).
 - `tests/seat2.py` presses every button that sits you down and takes pictures; `tests/boom.py` is the first minute of a level, whole screen, as somebody who has never played.
+- `tests/pwr.py` mashes every player's power and hit in nine awkward places, in a car, and while switching; `tests/allp.py` takes a picture of every player's power (WHAT=pow) or hit (WHAT=hit); `tests/dashq.py` is for the ones who dash.
