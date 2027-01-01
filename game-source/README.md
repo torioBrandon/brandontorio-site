@@ -190,3 +190,13 @@ Free Play used about 1.1 GB on a phone, and an iPhone closes a page like that. `
 - Would You Rather: after six pages a speed round shows both sides fast (`rap` in `lvwyd.js`).
 - Pickleball: he plays every point a different way (`PLN_` in `lvpk.js`).
 - `zone` in the Hawaii and Whitley files lights the rooms from the floor up, so ceilings are not dark. Ceilings are only drawn from below.
+
+## Free Play: powers, the hook, the sky
+- `lvhook.js`: picking things up. Only the crane (hook: things you walk into stick, Shift drops, F throws) and Frogbutt (tongue: grab, then throw) hold things. `GRB` is the list of trees, benches and bins that can come out of the ground: `lft()` in `lvcity.js` remembers every corner they are made of while the world is built, and `grbOut` folds those corners away in the big mesh. `hkOff` puts everything back when you leave.
+- Every power has to be visible. A hit, a shot, a push and an emote are the four kinds; `HITS` is who hits differently, `vis_` adds the look to an old power. Anything you wave around must have a cleanup (the 4th argument of `eff`), or it stays in the world when you turn into somebody else.
+- `lvsky.js`: Poncho, the snake, the cow, the snowman and the planets, hung around the camera and never bent with the ground; and the telescope.
+- Characters are real sizes next to people (`REAL` in `lvfree2.js`). Floating steps are solid up to the top of whoever you are (`TL_`).
+- `slim` in `kids.js` must never touch the basic shapes (BALL, CUBE and so on): everything made later is cut from them. Test: `tests/shapes.py`.
+- The town hall is only in Captain Bob's own city.
+- New sounds are in `newsfx.txt`. A sound name that is not in the table is silent and does not complain.
+- `tests/mtx.py`: every character's hit and power in every part of the planet (`MODE=area`) and against everybody else (`MODE=who`).
