@@ -1,0 +1,7 @@
+m=>{window.botT=0;window.bot=()=>{__g.inp.bot=1;const h=__g.h,X=LX,t=X.test();if(t.ph!=='go'){__g.inp.x=__g.inp.y=0;return}
+ const G=X.g0(),K=X.k0();botT-=.033;
+ if(m==='bad'){if(botT<=0){botT=1+Math.random()*2;window.ba=Math.random()*6.28}}
+ else if(m==='ok'&&botT<=0){botT=1.1;let b=null,d=1e9;for(const p of X.P_){if(!p.on||p.st>2||p.ns>time||p.y0>12&&p.st===0||p.gb)continue;const dx=p.p.x-h.p.x,dz=p.p.z-h.p.z,e=Math.hypot(dx,dz),c=(dx*Math.sin(__g.cyaw)+dz*Math.cos(__g.cyaw))/(e||1);if(p.r>K)continue;const v=e*(1.6-c)*(.6+Math.random()*.8);if(v<d){d=v;b=p}}window.ba=b?Math.atan2(b.p.x-h.p.x,b.p.z-h.p.z)+(Math.random()-.5)*.25:Math.random()*6;if(Math.random()<.2)__g.inp.fp=1;if(t.st>25&&Math.random()<.15)__g.inp.sp=1}
+ else if(botT<=0){botT=.5;let b=null,d=1e9;for(const p of X.P_){if(!p.on||p.st>2||p.ns>time||p.p.y>40&&p.k==='cld'&&G<13)continue;const e=Math.hypot(p.p.x-h.p.x,p.p.z-h.p.z);const fit=p.r<=G;if(!fit&&p.r>K)continue;const v=(e+12+X.g0()*4)/Math.pow((p.sc&&!p.fre?.1:fit?1:.5)*p.pt,.75);if(v<d){d=v;b=p}}window.ba=b?Math.atan2(b.p.x-h.p.x,b.p.z-h.p.z):0;
+  if(t.st>45)__g.inp.sp=1;else if(Math.random()<.3)__g.inp.fp=1;if(Math.random()<.12)__g.inp.jp=1}
+ __g.cyaw+=Math.atan2(Math.sin(ba-__g.cyaw),Math.cos(ba-__g.cyaw))*.12;const a=ba-__g.cyaw;__g.inp.x=-Math.sin(a);__g.inp.y=Math.cos(a)}}

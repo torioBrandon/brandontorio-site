@@ -10,7 +10,7 @@ P={
 7:"""part(){if(ov.style.display!=='none')return pend;return ph==='fight'?qdrop:null},film:()=>ph==='lost'||ph==='exam'||ph==='x',""",
 19:"""part(){if(ph==='count'&&!gm)return()=>{if(ride)hopOff();ph='call';toFight();argue()};if(ph==='call')return argue;if(ph==='race')return own5;if(ph==='five')return finish_;return null},film:()=>ph==='set',""",
 10:"""part(){if(ph==='brawl')return()=>{P.forEach(f=>{if(f!==me){f.out=1;f.hp=0}});won()};if(ph==='boss')return push;if(ph==='push'&&U)return()=>{U.k=1};return null},film:()=>!!me&&(ph==='talk'||ph==='won'||ph==='end'),""",
-11:"""part(){return ph==='go'?()=>{ch=100;stage=4;hudUp();invert()}:null},film:()=>ph==='inv',""",
+11:"""film:()=>ph==='inv',""",
 12:"""part(){if(ride||over)return null;if(ph==='eat')return()=>{cal=Math.max(cal,6e6);hudUp();turn_()};if(ph==='swim')return()=>{swum=1;ph='eat';turn_()};if(ph==='pool')return()=>{cal=Math.max(cal,1e7);hudUp();win_()};return null},film:()=>ph==='turn',""",
 14:"""part(){if(ph==='cuts')return cutsDone;if(ph==='go')return enter;if(ph==='rack')return under;if((ph==='field'||ph==='room')&&K&&!cs)return()=>{K.hp=0;beat()};if(ph==='squat'&&!go_)return()=>{rn=12;sq=0;push()};return null},film:()=>ph==='talk'||ph==='coda',""",
 15:"""part(){if(X.box&&X.box.isConnected||X.ask||fin)return null;if(['deal','pick','show','dodge'].includes(ph))return()=>{if(X.lock)X.lock=0;n=ST.length;after(rk?'tiles':'cards')};if(ph==='tiles')return()=>{if(car)car=null;rt=4;after('tiles')};return null},""",
