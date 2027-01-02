@@ -100,7 +100,7 @@
  const powT=dt=>{pwc-=dt;for(let i=EF.length-1;i>=0;i--){const e=EF[i];e.t-=dt;e.f(dt,1-e.t/e.T);if(e.t<=0){EF.splice(i,1);e.e&&e.e()}}proj(dt);if(X.rush>0)X.rush-=dt;if(X.fuse>0){X.fuse-=dt;SPK.add(h.p.x+rnd(-1,1),h.p.y+6,h.p.z+rnd(-1,1),rnd(-8,8),14,rnd(-8,8),.4,[1,.6,.2],0)}
   if((flyT>0||fs().f)&&!veh&&!fl){flyT-=dt;if(inp.jump&&!h.gr){h.v.y=lerp(h.v.y,h.p.y<(flyT>0?70:46)?15:0,Math.min(1,dt*5));if(Math.random()<.5)puff(h.p.x,h.p.y,h.p.z,1,'#ffffff',5)}else if(!h.gr)h.v.y=Math.max(h.v.y,-9)}
   if(X.stp&&h.gr&&h.v.y<=0&&X.stq){const w_=X.stp===2;X.stp=0;sfx('stomp');sfx('boom',.5);throwAll(w_?24:19,44,34,w_?'#8fd8f8':'#d8d0b8');ringGo(h.p.x,h.p.z,30,80,0xffd23f,0);swat(h.p.x,h.p.y,h.p.z,13,rnd(-30,30),rnd(-30,30))}X.stq=!h.gr;if(X.stp&&!h.gr&&h.v.y<0)h.v.y=Math.min(h.v.y,-46);
-  if(X.dig>0){const[s,c]=fwd();X.dig-=dt;h.v.x=s*44;h.v.z=c*44;puff(h.p.x,h.p.y+.4,h.p.z,2,'#8a6a44',9);if(X.dig<=0){h.v.set(s*10,48,c*10);h.gr=0;h.tuck=.5;sfx('stomp');throwAll(12,34,34,'#8a6a44')}}
+  X.dgT&&X.dgT(dt);
   if(invis>0&&(invis-=dt)<=0){sfx('star');puff(h.p.x,h.p.y+3,h.p.z,12,'#ffffff',9)}const hid=invis>0||X.dig>0;if(hid||X.hd_){const r=me.c?me.c.r:me.r;r.visible=!hid;X.hd_=hid}};
 
  /* ================= the show ================= */
