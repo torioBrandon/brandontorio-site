@@ -1,0 +1,13 @@
+# walk from the street into the rooms of both houses and the gym, and back out, along a path that Brandon fits through. WHO= SEED=
+import os
+E=pg.evaluate
+if os.environ.get('VP'):pg.set_viewport_size({'width':390,'height':700});E("()=>document.body.classList.add('touch')")
+if os.environ.get('HD'):E("()=>{__g.SV.hq=1}")
+E("()=>{document.getElementById('title').style.display='none';__g.startLv(16)}");pg.wait_for_function("()=>__g.mode==='play'",timeout=120000)
+E("()=>{__g.R.render=()=>{};for(let i=0;i<330;i++)__g.step(.033);window.ky=(c,d)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c==='Space'?' ':c}))}")
+E("""sd=>{let q=sd*7919+3;const rn=()=>(q=(q*16807)%2147483647)/2147483647;window.PT={};for(const[nm,b]of[['house',[-198,.3,-20,110]],['nanny',[215,1.4,-104,90]],['gym',[-206,.3,196,90]]]){const C=.8,V=new Map(),Q=[[b[0],b[1],b[2],null]];const k=(x,z,y)=>Math.round(x/C)+','+Math.round(z/C)+','+Math.round(y/2);V.set(k(b[0],b[2],b[1]),1);let qi=0;while(qi<Q.length&&Q.length<120000){const n=Q[qi++],[x,y,z]=n;for(const[a,c]of[[C,0],[-C,0],[0,C],[0,-C]]){const nx=x+a,nz=z+c;if(Math.abs(nx-b[0])>b[3]||Math.abs(nz-b[2])>b[3]||wall(nx,nz,y,1))continue;const g=gnd(nx,nz,y,1.5,.35);if(g<y-1.5)continue;const q=k(nx,nz,g);if(V.has(q))continue;V.set(q,1);Q.push([nx,g,nz,n])}}
+ /* rooms: spots with something over your head */const R_=Q.filter(n=>{let c=0;for(const s of near(n[0],n[2]))if(s.y0>n[1]+5&&s.y0<n[1]+22){const u=loc(s,n[0],n[2]);if(Math.abs(u[0])<s.hx&&Math.abs(u[1])<s.hz){c=1;break}}return c});PT[nm]=[Q.length,R_.length,Array.from({length:8},()=>{let n=R_[rn()*R_.length|0]||Q[Q.length-1];const L=[];while(n){L.push(n.slice(0,3));n=n[3]}return L.reverse()})]}}""",int(os.environ.get('SEED','1')))
+print(E("()=>Object.entries(PT).map(([k,v])=>[k,v[0],v[1],v[2].map(l=>l.length)])"))
+for who in os.environ['WHO'].split(','):
+    r=E("""who=>{const X=LX,h=__g.h,o=[];let n=0;const big=who.startsWith('G:');X.beP(big?who.slice(2):who);for(const nm in PT)for(const L0 of PT[nm][2])for(const L of[L0,L0.slice().reverse()]){if(big)X.setS(3.2);h.p.set(L[0][0],L[0][1]+.1,L[0][2]);h.v.set(0,0,0);for(let i=0;i<3;i++)__g.step(.033);let j=0,w=0,t=0;n++;ky('KeyW',1);while(j<L.length-1&&t++<L.length*6+200){while(j<L.length-1&&Math.hypot(L[j][0]-h.p.x,L[j][2]-h.p.z)<2)j++;const q=L[j];__g.cyaw=Math.atan2(q[0]-h.p.x,q[2]-h.p.z);const px=h.p.x,pz=h.p.z;__g.step(.033);if(Math.hypot(h.p.x-px,h.p.z-pz)<.04)w++;else w=0;if(w>50||Math.hypot(h.p.x-q[0],h.p.z-q[2])>14)break}ky('KeyW',0);if(j<L.length-2)o.push(nm+' stopped '+[h.p.x,h.p.y,h.p.z].map(v=>v.toFixed(1))+' going to '+L[j].map(v=>v.toFixed(1))+' r '+R1.toFixed(2))}return[n,o]}""",who)
+    print(who,r[0],'walks',len(r[1]),'stopped',*['\n   '+x for x in r[1][:9]],flush=True)

@@ -34,11 +34,11 @@
   near_(words(g,'EAST VILLAGE',30,5,{c:'#fff',bg:'#1f7a4a',s:.6}),42,584).position.set(42,17,584);near_(words(g,'BARTON CREEK',30,5,{c:'#fff',bg:'#1f7a4a',s:.6}),96,968).position.set(96,17,968);for(const[x,z,k]of[[42,584,1],[96,968,1]])for(const s of[-14,14]){near_(add(melt([[CYL,'#8d929c',0,9.5,-.4,0,0,0,.35,19,.35]],TOON,0),V3(x+s,0,z)),x,z);so({x:x+s,z:z-.4,hx:.4,hz:.4,y0:0,y1:19})}
   road_()};
  /* ---- ways up. each one is a different kind of hard, and at the top there is something big that throws you across the planet ---- */
- const CRS=[],course_=()=>{[[-22.5,-449.5,"cloud7"],[-155,-392,"saturn"],[-129,890,"bolt"],[-63,-353,"fish"],[-329,1160,"fly"],[-37,-536,"eyesun"],[74,-392,"lolly"],[-85,419,"pizza"],[-100,-428,"crystal"],[-226,-307.5,"clock"],[130,389.5,"mouth"],[158,830,"sword"]].forEach(([cx,cz,k],i)=>{const C1=['#ff8fb0','#7fd0ff','#ffd23f','#a8e07a','#c8a8ff','#ffb07a'][i%6],L=[],n=8+i%3,kind=i%6,A0=i*1.3;let x=0,z=0,y=0,a=A0;
+ const CRS=[],course_=()=>{[[-22.5,-449.5,"cloud7"],[-155,-432,"saturn"],[-129,890,"bolt"],[-63,-353,"fish"],[-329,1160,"fly"],[-37,-536,"eyesun"],[74,-392,"lolly"],[-85,419,"pizza"],[-100,-428,"crystal"],[-226,-307.5,"clock"],[130,389.5,"mouth"],[158,830,"sword"]].forEach(([cx,cz,k],i)=>{const C1=['#ff8fb0','#7fd0ff','#ffd23f','#a8e07a','#c8a8ff','#ffb07a'][i%6],L=[],n=8+i%3,kind=i%6,A0=i*1.3;let x=0,z=0,y=0,a=A0;
    for(let j=0;j<=n;j++){const top=j===n;let w_=top?4.4:2.3-(i%2)*.25;y=3.4+j*4.1;
     if(kind===0){/* a spiral that gets tighter */const r=top?0:11-j*.7;a=A0+j*.8;x=Math.cos(a)*r;z=Math.sin(a)*r}
-    else if(kind===1){/* back and forth, like stairs */x=top?0:((j%4<2?j%4:4-j%4)-1)*8-0;z=top?0:(j%2?4.2:-4.2)}
-    else if(kind===2){/* two towers, jump between them */x=top?0:(j%2?5.2:-5.2);z=top?0:Math.sin(j*1.1)*4.2}
+    else if(kind===1){/* four corners, so nothing hangs over your head */x=top?0:[-8,0,8,0][j%4];z=top?0:[0,8,0,-8][j%4]}
+    else if(kind===2){/* two towers, jump between them */x=top?0:(j%2?5.2:-5.2);z=top?0:(j%4<2?-2.7:2.7)}
     else if(kind===3){/* they go up and down */a=A0+j*.95;const r=top?0:8.8;x=Math.cos(a)*r;z=Math.sin(a)*r}
     else if(kind===4){/* a figure eight */a=j/n*6.6;x=top?0:Math.sin(a)*9.4;z=top?0:Math.sin(a*2)*6.4;if(!top&&j>0&&Math.hypot(x-L[j-1].b[0]+cx,z-L[j-1].b[2]+cz)<4)x+=5}
     else{/* they slide side to side */x=top?0:Math.cos(A0+j*1.5)*7.4;z=top?0:Math.sin(A0+j*1.5)*7.4}
