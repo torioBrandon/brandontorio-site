@@ -1,7 +1,7 @@
  /* ================= the arena: things that are out there, and that anybody can use ================= */
  const ARC=CH_?null:{w:null,wt:0,cut:null,fv:null};let FLV=-99,FLT=0;
  /* dry land: the inside of the two houses, the gym, and any room */const dryIn=(x,y,z)=>{const a=D_.nanny,b=D_.house;if(a&&NANF(x-a.o[0],y-a.o[1],z-a.o[2]))return 1;if(b){const X_=(x-b.o[0])/1.4,Z_=(z-b.o[2])/1.4;if(y<8.4&&b.src.H.ROOMS.some(r=>X_>r.x0-.2&&X_<r.x1+.2&&Z_>r.z0-.2&&Z_<r.z1+.2))return 1}return y>60?1:0};
- const _v2=V3();const arDry=()=>!!(inH||X.inG||X.rm);wetF=(x,y,z)=>{const a=wetAt(x,y,z);if(FLV<-9||y>=FLV||dryIn(x,Math.max(y,0),z))return a;return Math.max(FLV,a===null?-99:a)};
+ const _v2=V3();const arDry=()=>!!(inH||X.inG||X.rm);X.flN=()=>FLV>-4.5;wetF=(x,y,z)=>{const a=wetAt(x,y,z);if(FLV<-9||y>=FLV||dryIn(x,Math.max(y,0),z))return a;return Math.max(FLV,a===null?-99:a)};
  /* how wide and how tall you are right now, in anything */const arR=()=>(veh?Math.max(veh.k.r+1.5,(VS[veh.ty]||[0,3])[1]+1.5):Math.max(2.4,(me.by||6)*.3))*Math.max(.7,veh?1:size_),arH=()=>(veh?veh.k.seat+6:(me.by||6)*size_);
  const arSpot=(a,b,r,ok)=>{for(let t=0;t<140;t++){const k=Math.random()*TAU,d=a+(b-a)*Math.random()+t*.4,x=cl(h.p.x+Math.sin(k)*d,BD[0]+12,BD[1]-12),z=cl(h.p.z+Math.cos(k)*d,BD[2]+12,BD[3]-12);if(Math.hypot(x-h.p.x,z-h.p.z)<a*.7||!okS(x,z,r)||inHo(x,z)||ok&&!ok(x,z))continue;return[x,z]}return null};
  const glowC=(c,r,l)=>{const m=add(new T.Mesh(new T.CylinderGeometry(r*.7,r,l,14,1,true).translate(0,l/2,0),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false,fog:false})));m.visible=false;m.frustumCulled=false;m.userData.nc=1;return m};
