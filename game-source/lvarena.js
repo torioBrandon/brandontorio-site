@@ -87,5 +87,5 @@
   let hi0=0,hd0=0;X.arT=dt=>{if(mode!=='play')return;if(ARC.cut&&(fl||veh&&0))sncEnd();
    /* somebody, or something, knocked you over */if(h.down>0&&hd0<=0||h.inv>.9&&hi0<=.5)arHit();hd0=h.down;hi0=h.inv;
    sncUp(dt);arWt(dt);btnT(dt);floT(dt)};
-  X.arUse=()=>SNC.st===2&&SNC.t>1&&!arDry()&&!ARC.cut&&h.p.y<200?['Send it to the snake',sncSend]:null;X.arCam=arCam;X.arQuit=()=>ARC.cut?['Skip',sncEnd]:null;X.arEnd=()=>{FLW&&FLW.u.remove();FLV=-99;FLT=0;ARC.w=null;X.slp=0};
+  X.arUse=()=>SNC.st===2&&SNC.t>1&&!arDry()&&!ARC.cut&&h.p.y<200?['Send it to the snake',sncSend]:null;X.arCam=arCam;X.arQuit=()=>ARC.cut?['Skip',sncEnd]:X.lhQ?X.lhQ():null;X.arEnd=()=>{FLW&&FLW.u.remove();FLV=-99;FLT=0;ARC.w=null;X.slp=0};
   X.ar={SNC,ARC,BTN,BTE,get flv(){return FLV},get flt(){return FLT},arW,arWoff,sncEnd,floOff,btnHit,sncGet,arHit,arR,arH,dryIn}}

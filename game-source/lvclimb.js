@@ -1,5 +1,5 @@
  /* ================= climbing: stick, reach, leap ================= */
- const GSF=(w.gy||{}).SF||[],pv_=V3(),dv_=V3(),tq_=V3(),mb_=new T.Matrix4(),qb_=new T.Quaternion(),qc_=new T.Quaternion(),dn_=V3(0,-1,0),inGym=()=>Math.abs(h.p.x-GYM[0])<56&&Math.abs(h.p.z-GYM[1])<62&&h.p.y<60;
+ const GSF=(w.gy||{}).SF||[],pv_=V3(),dv_=V3(),tq_=V3(),mb_=new T.Matrix4(),qb_=new T.Quaternion(),qc_=new T.Quaternion(),dn_=V3(0,-1,0),inGym=()=>Math.abs(h.p.x-GYM[0])<56&&Math.abs(h.p.z-GYM[1])<62&&h.p.y<55.5;
  const LMB=[['aL',1,1],['aR',-1,1],['lL',1,-1],['lR',-1,-1]];let sldT=0,spdT=null,spdB=SV.spd||0,ledT=0;
  const clmOff=()=>{X.clm=null;X.lock=0;if(me.c){C.r.rotation.set(0,h.yaw,0);C.aL.rotation.set(0,0,0)}};
  const ropeM=add(melt([[CYL,'#f4efe4',0,.5,0,0,0,0,.12,1,.12]],TOON,0));ropeM.visible=false;
