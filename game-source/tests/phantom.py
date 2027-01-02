@@ -1,0 +1,20 @@
+# solids with nothing drawn in them: every triangle on the planet is sampled, every solid asks whether anything is there
+E=pg.evaluate
+import os
+E("n=>{document.getElementById('title').style.display='none';__g.startLv(n)}",int(os.environ.get('LV','16')));pg.wait_for_function("()=>__g.mode==='play'",timeout=120000)
+OUT_=(E("""()=>{window.RN3=__g.R.render;__g.R.render=()=>{};for(let i=0;i<330;i++)__g.step(.033);S.updateMatrixWorld(true);const C=.5,H={B:new Uint8Array(1700*3900*12),add(k){if(k>=0)H.B[k/8|0]|=1<<(k%8)},has(k){return k>=0&&H.B[k/8|0]>>(k%8)&1}},key=(x,y,z)=>{const a=Math.floor(x/C)+850,b=Math.floor(z/C)+1250,c=Math.floor(y/C)+40;return a<0||a>=1700||b<0||b>=3900||c<0||c>=96?-1:(a*3900+b)*96+c};let n=0;const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),m4=new T.Matrix4();const mov=new Set();for(const q of LX.N||[])q.r&&mov.add(q.r);const isM=o=>{while(o){if(mov.has(o))return 1;o=o.parent}return 0};
+ const put=(g,M)=>{const p=g.attributes.position,I=g.index,N=I?I.count:p.count;for(let i=0;i<N;i+=3){a.fromBufferAttribute(p,I?I.getX(i):i).applyMatrix4(M);b.fromBufferAttribute(p,I?I.getX(i+1):i+1).applyMatrix4(M);c.fromBufferAttribute(p,I?I.getX(i+2):i+2).applyMatrix4(M);if(Math.min(a.y,b.y,c.y)>26)continue;const L=Math.max(a.distanceTo(b),b.distanceTo(c),a.distanceTo(c));if(L<1e-6||L>700)continue;const flat=Math.max(a.y,b.y,c.y)-Math.min(a.y,b.y,c.y)<.02&&L>12&&a.y<.6;if(flat)continue;const k=Math.min(140,Math.ceil(L/C*1.2));for(let u=0;u<=k;u++)for(let v=0;v<=k-u;v++){const q=k-u-v,y=(a.y*u+b.y*v+c.y*q)/k;if(y>26)continue;H.add(key((a.x*u+b.x*v+c.x*q)/k,y,(a.z*u+b.z*v+c.z*q)/k));n++}}};
+ S.traverse(o=>{if(o.isSkinnedMesh||!o.isMesh||!o.geometry.attributes.position||isM(o)||o.name==='hid')return;const m=[].concat(o.material)[0];if(m.transparent&&m.opacity<.12)return;if(o.isInstancedMesh){if(o.count>6000)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);put(o.geometry,m4)}}else{if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();if(o.geometry.boundingSphere.radius>900&&o.name!=='bt_flat')return;put(o.geometry,o.matrixWorld)}});
+ window.HH_=(x,y,z)=>H.has(key(x,y,z));const q=new Set();for(const L of GR.values())for(const s of L)q.add(s);const o=[];let t=0;for(const s of q){if(s.cap||s.ramp||s.y0>22||s.y1<.5)continue;t++;let hit=0;const ex=.55;const R_=Math.hypot(s.hx,s.hz)+ex;for(let y=Math.max(s.y0-.3,-18);y<=Math.min(s.y1+.4,25)&&!hit;y+=C)for(let u=-s.hx-ex;u<=s.hx+ex&&!hit;u+=Math.min(C,Math.max(.25,s.hx)))for(let v=-s.hz-ex;v<=s.hz+ex;v+=Math.min(C,Math.max(.25,s.hz))){const x=s.x+u*s.c+v*s.s,z=s.z-u*s.s+v*s.c;if(H.has(key(x,y,z))){hit=1;break}}if(!hit){(window.PH_=window.PH_||[]).push(s);const m=new T.Mesh(new T.BoxGeometry(Math.max(.15,s.hx*2),s.y1-s.y0,Math.max(.15,s.hz*2)),new T.MeshBasicMaterial({color:0xff0000,transparent:true,opacity:.6,depthTest:false}));m.position.set(s.x,(s.y0+s.y1)/2,s.z);m.rotation.y=Math.atan2(s.s,s.c);S.add(m)}if(!hit)o.push([s.x,s.z,s.hx,s.hz,s.y0,s.y1].map(v=>v.toFixed(3)).join(' ')+(s.thru?' thru':'')+(s.it?' it':''))}return n+' samples, '+t+' solids, nothing in '+o.length+'\\n'+o.join('\\n')}"""))
+
+open('/tmp/phantom.txt','w').write(OUT_ if isinstance(OUT_,str) else str(OUT_));print(OUT_.split(chr(10))[0])
+if os.environ.get('AT'):
+    import io,base64
+    from PIL import Image
+    pg.set_viewport_size({'width':700,'height':460});im=[]
+    for a in os.environ['AT'].split(';'):
+        x,y,z,cx,cy,cz=map(float,a.split())
+        im.append(Image.open(io.BytesIO(base64.b64decode(E("""([x,y,z,cx,cy,cz])=>{const h=__g.h;h.p.set(x,y,z);__g.R.setSize(700,460,false);cam.aspect=700/460;cam.updateProjectionMatrix();LX.cam(.03);cam.position.set(cx,cy,cz);cam.up.set(0,1,0);cam.lookAt(x,y,z);BNB[3]=0;window.RR2=window.RR2||T.WebGLRenderer.prototype.render;delete __g.R.render;const R=__g.R;(window.RN3||R.render).call(R,S,cam);BNB[3]=1;return cv.toDataURL('image/jpeg',.85)}""",[x,y,z,cx,cy,cz]).split(',')[1]))).convert('RGB').resize((600,394)))
+    O=Image.new('RGB',(1800,394*((len(im)+2)//3)))
+    for i,m in enumerate(im):O.paste(m,(600*(i%3),394*(i//3)))
+    O.save('/tmp/ph.jpg')
