@@ -36,7 +36,7 @@ Needs: Python 3, Node, Chrome, and `pip install playwright` for the tests.
 | "Watch it play" (the computer plays each story) | `watch.js`, `watchb.js` |
 | Extra solid boxes, by level, in world coordinates | `xs.json` |
 | Separate pages: Lakewood remaster, farm, 2005-style online game | `pub/skyler`, `pub/farm`, `pub/old` |
-| The seven puzzle games, copied from their claude.ai pages | `app/pz/` (the list is `PZ` in `app/mkapp.py`) |
+| Puzzle games Ten Past Four and Ten Past Nine | `app/pz/four`, `app/pz/nine` |
 
 Do not edit `index.html`, `lvlife.js`, `lvfree.js`, `lvhaw1.js`, `lvhaw2.js`, `lvnim3.js` or `lvnon3.js`: the build writes them. For Hawaii edit `lvhaw1.src.js` and `lvhaw2.src.js`.
 
@@ -142,7 +142,7 @@ Brandon's House and Nanny's House are drawn in his Family Houses project. When t
 - Every level has its own address, made by `app/mkapp.py` from the level names: `play/eastvillage` and `play/east-village` both open The East Village. A new level gets one by itself. They are noindex and not linked from the site.
 - New versions put themselves in. `offline.js` reloads the page only if nobody has touched it yet; otherwise the new version is there next time. There is no message to tap.
 - The first visit waits 4 seconds, then saves every file in `play/`. "Ready to play offline" means all of it, and the menu says so too. Each file is checked against its hash before it is kept.
-- The puzzle games have their own claude.ai pages. The website copy uses the copies in `app/pz/` instead, so they work offline and have addresses like `play/waterfirst`. When one changes on claude.ai, copy its files into `app/pz/` again. A new one needs a line in `PZ`; the build stops if a shelf game would still open on claude.ai.
+- The puzzle games on the shelf that live on claude.ai (`PUZ`) still need a connection.
 - Portraits are drawn when something first shows one, or one at a time while you play (`picL`, `facePicL`). Use `facePicL` for a new character, not `facePic`.
 
 ## Free Play is one planet
