@@ -28,8 +28,9 @@ for k in(2,15,40,70,100,130,160,190,220,250,280,320,400):T.append(('winning +%d'
 T.append(('winning while upside down',"()=>{stp(90);LX.ev('UPSIDE DOWN');stp(10);LX.add(99999);stp(60)}"))
 T.append(('play again after winning',"()=>{stp(90);LX.add(99999);stp(420);const u=LX.use();u&&u[1]();stp(3)}"))
 i,n=map(int,os.environ.get('PART','0/1').split('/'));bad=0;cnt=0
+if os.environ.get('ONLY'):T=[t for t in T if any(t[0].startswith(o) for o in os.environ['ONLY'].split(','))]
 for nm,js in T[i::n]:
-    for way in('menu','start over','back in','straight'):
+    for way in os.environ.get('WAYS','menu,start over,back in,straight').split(','):
         B=[];er.clear();cnt+=1
         try:
             E(go);pg.wait_for_function("()=>__g.mode==='play'&&LV===11&&!SHF.on&&LX&&LX.test",timeout=60000);E(js);ph=E("()=>LX.test().ph+' '+LX.test().ch")
