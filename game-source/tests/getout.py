@@ -1,0 +1,14 @@
+# drive everything that can be driven, flat out and anywhere, sometimes turn into somebody else at the wheel, and get out at a bad moment: pressed against a wall, in the air, in the water. WHO= SEED= ROUNDS= VP= HD=
+import os
+E=pg.evaluate;er=[];pg.on('pageerror',lambda e:er.append(str(e)[:250]))
+if os.environ.get('VP'):pg.set_viewport_size({'width':390,'height':700});E("()=>document.body.classList.add('touch')")
+if os.environ.get('HD'):E("()=>{__g.SV.hq=1}")
+E("()=>{document.getElementById('title').style.display='none';__g.startLv(16)}");pg.wait_for_function("()=>__g.mode==='play'",timeout=120000)
+E("sd=>{__g.R.render=()=>{};for(let i=0;i<330;i++)__g.step(.033);window.ky=(c,d)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c==='Space'?' ':c}));window.qq=sd*7919+3;window.rq=()=>(qq=(qq*16807)%2147483647)/2147483647}",int(os.environ.get('SEED','1')))
+W=os.environ['WHO'].split(',');n=E("()=>LX.VH.length");bad=0
+for rd in range(int(os.environ.get('ROUNDS','1'))):
+    for i in range(n):
+        try:r=E("""([i,W])=>{const X=LX,h=__g.h,st=n=>{for(let i=0;i<n;i++)__g.step(.033)};const v=X.VH[i];if(!v||!v.p)return 0;if(X.veh)X.getOut();const who=W[rq()*W.length|0];X.beP(who);X.setS(1);h.p.copy(v.p);h.p.x+=(v.hx||3)+1.5;h.p.y=v.p.y+.2;h.v.set(0,0,0);X.getIn(v);st(3);if(!X.veh)return['cannot get in '+JSON.stringify(v.ty&&v.ty.n||v.k)+' '+v.p.toArray().map(q=>q.toFixed(0))+' as '+who,0];const nm=JSON.stringify(v.ty&&(v.ty.n||v.ty.k)||v.k);const ks=['KeyW','KeyW','KeyW','KeyS'];let K=ks[rq()*4|0],S_='';const T=30+rq()*170|0;let as=who;for(let t=0;t<T;t++){if(t%24===0){ky(K,0);if(S_)ky(S_,0);K=ks[rq()*4|0];S_=['','KeyA','KeyD'][rq()*3|0];ky(K,1);if(S_)ky(S_,1);if(rq()<.2){ky('Space',1)}else ky('Space',0)}if(rq()<.01){as=W[rq()*W.length|0];X.beP(as)}st(1)}for(const k of['KeyW','KeyS','KeyA','KeyD','Space'])ky(k,0);const vp=v.p.clone(),fast=Math.hypot(v.v&&v.v.x||v.sp||0,v.v&&v.v.z||0)|0;const wasIn=!!X.veh;if(wasIn){const u=rq()<.5;if(u){ky('KeyE',1);st(1);ky('KeyE',0);st(2)}if(X.veh)X.getOut()}st(45);const b=h.p.clone();let m=0;for(let d=0;d<8&&m<3;d++){ky('KeyW',1);for(let j=0;j<16;j++){__g.cyaw=d*.785;if(d>3&&j%7===0)ky('Space',1);st(1);ky('Space',0)}ky('KeyW',0);m=Math.max(m,Math.hypot(h.p.x-b.x,h.p.z-b.z))}const o=[],s=nm+' as '+as+' car '+vp.toArray().map(q=>q.toFixed(1))+' you '+b.toArray().map(q=>q.toFixed(1));if(X.veh)o.push('still in '+s);if(m<2.5)o.push('STUCK '+m.toFixed(1)+' '+s);if(wall(b.x,b.z,b.y+.3,.25))o.push('in a wall '+s);if(b.y<-5.2&&vp.y>-1)o.push('fell through '+s);if(Math.hypot(b.x-vp.x,b.z-vp.z)>30&&vp.y<20)o.push('far away from it '+s);const gr=me.c?me.c.r:me.r;if(gr&&!gr.visible)o.push('invisible '+s);return[o.join(' | '),wasIn?1:0]}""",[i,W])
+        except Exception as x:print(i,'FAIL',str(x)[:300]);continue
+        if r and r[0] or er:bad+=1;print(rd,i,r and r[0],er[:2],flush=True);er.clear()
+print('vehicles',n,'bad',bad)
