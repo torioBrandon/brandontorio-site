@@ -1,0 +1,4 @@
+# every way a passer-by can take in the East Village, walked in steps of half a metre: does it go through anything
+E=pg.evaluate
+E("()=>{document.getElementById('title').style.display='none';__g.startLv(26)}");pg.wait_for_function("()=>__g.mode==='play'",timeout=90000)
+print(E("""()=>{__g.R.render=()=>{};const o={};const s=new Set();let n=0;for(const p of LX.PE){if(s.has(p.q))continue;s.add(p.q);const L=p.q.c?p.q.L.concat([p.q.L[0]]):p.q.L;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],d=Math.hypot(a[0]-b[0],a[1]-b[1]);for(let t=0;t<d;t+=.7){n++;const x=a[0]+(b[0]-a[0])*t/d,z=a[1]+(b[1]-a[1])*t/d;const v=new T.Vector3(x,.35,z);LX.sim.slv(v);let m=Math.hypot(v.x-x,v.z-z);if(wall(x,z,.5,.2))m=9;if(m>.55){const k=Math.round(x/6)*6+','+Math.round(z/6)*6;o[k]=Math.max(o[k]||0,m)}}}}return n+' places on '+s.size+' ways\\n'+Object.entries(o).map(([k,v])=>k+' by '+v.toFixed(1)).join('\\n')}"""))
